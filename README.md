@@ -10,7 +10,7 @@ Eres **Taro**, un pasante que llega a un equipo de desarrollo de verdad.
 Decides, ves las consecuencias y entiendes por qué Scrum funciona.
 
 [![Jugar en el navegador](https://img.shields.io/badge/%E2%96%B6%20Jugar%20ahora-F5C542?style=for-the-badge&labelColor=1E1B2E)](https://franciamarin911.github.io/scrumquest-web/)
-[![Ver en itch.io](https://img.shields.io/badge/itch.io-FA5C5C?style=for-the-badge&logo=itchdotio&logoColor=white)](https://TU-USUARIO.itch.io/scrumquest)
+[![Ver en itch.io](https://img.shields.io/badge/itch.io-FA5C5C?style=for-the-badge&logo=itchdotio&logoColor=white)](https://franciamarin911.itch.io/scrumquest)
 
 ![Unity 6](https://img.shields.io/badge/Unity-6-222C37?logo=unity&logoColor=white)
 ![C#](https://img.shields.io/badge/C%23-239120?logo=csharp&logoColor=white)
@@ -40,8 +40,8 @@ No hay respuestas obvias: tras cada decisión, **Scrumy**, el robot guía, te ex
 
 | Dónde | Enlace |
 |---|---|
-| 🌐 Navegador (GitHub Pages) | https://TU-USUARIO.github.io/scrumquest-web/ |
-| 🕹️ itch.io | https://TU-USUARIO.itch.io/scrumquest |
+| 🌐 Navegador (GitHub Pages) | https://franciamarin911.github.io/scrumquest-web/ |
+| 🕹️ itch.io | https://franciamarin911.itch.io/scrumquest |
 
 > Se juega **con teclado** y funciona mejor en Chrome, Edge o Firefox, desde una computadora. Una partida completa dura entre 40 y 60 minutos.
 
