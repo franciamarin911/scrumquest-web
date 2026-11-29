@@ -1,0 +1,461 @@
+<!doctype html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>ScrumQuest · Aprende Scrum jugando</title>
+<meta name="description" content="ScrumQuest es un videojuego educativo en pixel art: eres Taro, un pasante que aprende Scrum viviendo cinco Sprints en un equipo de desarrollo.">
+<meta property="og:title" content="ScrumQuest · Aprende Scrum jugando">
+<meta property="og:description" content="Cinco Sprints, diez minijuegos y un glosario de Scrum. Juega gratis en el navegador.">
+<meta property="og:image" content="assets/cover.png">
+<meta name="theme-color" content="#14111f">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Familjen+Grotesk:wght@400;500;600;700&family=Press+Start+2P&display=swap" rel="stylesheet">
+<style>
+  :root {
+    --ink: #14111f;
+    --ink-2: #1e1b2e;
+    --violet: #5b4b8a;
+    --lilac: #a78bda;
+    --gold: #f5c542;
+    --teal: #6fd6c8;
+    --rose: #e8447a;
+    --cream: #f1e6d3;
+    --muted: #c9bfdc;
+    --display: "Press Start 2P", ui-monospace, monospace;
+    --body: "Familjen Grotesk", system-ui, sans-serif;
+  }
+  * { box-sizing: border-box; }
+  [hidden] { display: none !important; }
+  html { scroll-behavior: smooth; scroll-padding-top: 90px; }
+  body {
+    margin: 0;
+    background: var(--ink);
+    color: var(--cream);
+    font: 400 1.125rem/1.6 var(--body);
+    -webkit-font-smoothing: antialiased;
+  }
+  a { color: inherit; }
+  :focus-visible { outline: 3px solid var(--gold); outline-offset: 3px; border-radius: 6px; }
+  img { max-width: 100%; display: block; }
+  h1, h2, h3 { font-family: var(--display); font-weight: 400; line-height: 1.5; margin: 0; text-wrap: balance; }
+  h2 { font-size: clamp(1.05rem, 2.3vw, 1.6rem); }
+  h3 { font-size: .95rem; }
+  p { margin: 0; max-width: 62ch; }
+
+  /* ---------- Aurora ---------- */
+  .aurora { position: fixed; inset: 0; z-index: -1; overflow: hidden; background: var(--ink); }
+  .aurora i {
+    position: absolute; width: 60vmax; height: 60vmax; border-radius: 50%;
+    filter: blur(90px); opacity: .5; mix-blend-mode: screen;
+    animation: drift 30s ease-in-out infinite alternate;
+  }
+  .aurora i:nth-child(1) { background: radial-gradient(circle, #7a5cff, transparent 65%); top: -24vmax; left: -14vmax; }
+  .aurora i:nth-child(2) { background: radial-gradient(circle, #2fd6c0, transparent 65%); right: -20vmax; top: 18vmax; animation-duration: 38s; animation-delay: -8s; }
+  .aurora i:nth-child(3) { background: radial-gradient(circle, #f5c542, transparent 66%); left: 20vmax; bottom: -34vmax; opacity: .26; animation-duration: 44s; animation-delay: -14s; }
+  .aurora i:nth-child(4) { background: radial-gradient(circle, #e8447a, transparent 66%); right: 10vmax; top: -30vmax; opacity: .3; animation-duration: 34s; animation-delay: -20s; }
+  .aurora::after {   /* cuadricula de 32 px: guino a los tiles del juego */
+    content: ""; position: absolute; inset: 0;
+    background-image: linear-gradient(rgba(255,255,255,.035) 1px, transparent 1px), linear-gradient(90deg, rgba(255,255,255,.035) 1px, transparent 1px);
+    background-size: 32px 32px;
+  }
+  @keyframes drift { to { transform: translate3d(9vmax, 7vmax, 0) scale(1.18); } }
+
+  /* ---------- Vidrio ---------- */
+  .glass {
+    background: linear-gradient(135deg, rgba(255,255,255,.15), rgba(255,255,255,.05));
+    -webkit-backdrop-filter: blur(18px) saturate(150%);
+    backdrop-filter: blur(18px) saturate(150%);
+    border: 1px solid rgba(255,255,255,.22);
+    box-shadow: inset 0 1px 0 rgba(255,255,255,.3), 0 24px 60px rgba(8,5,24,.5);
+    border-radius: 22px;
+  }
+  @supports not ((backdrop-filter: blur(1px)) or (-webkit-backdrop-filter: blur(1px))) {
+    .glass { background: rgba(40,32,70,.92); }
+  }
+
+  /* ---------- Botones ---------- */
+  .btn {
+    display: inline-flex; align-items: center; justify-content: center; gap: .5rem;
+    min-height: 48px; padding: .7rem 1.4rem; border-radius: 12px; text-decoration: none;
+    font: 700 1rem var(--body); cursor: pointer; border: 0;
+    transition: transform .12s, box-shadow .12s;
+  }
+  .btn.primary { background: var(--gold); color: var(--ink-2); box-shadow: 0 5px 0 #a47c10, 0 12px 30px rgba(245,197,66,.3); }
+  .btn.primary:hover { transform: translateY(2px); box-shadow: 0 3px 0 #a47c10, 0 8px 24px rgba(245,197,66,.3); }
+  .btn.ghost { color: var(--cream); background: rgba(255,255,255,.08); border: 1px solid rgba(255,255,255,.3); }
+  .btn.ghost:hover { background: rgba(255,255,255,.16); }
+
+  /* ---------- Navegacion ---------- */
+  .nav {
+    position: fixed; z-index: 20; top: 14px; left: 50%; transform: translateX(-50%);
+    width: min(1100px, calc(100% - 24px)); padding: .55rem .9rem .55rem 1.2rem;
+    display: flex; align-items: center; justify-content: space-between; border-radius: 999px;
+  }
+  .brand { font: 400 .8rem var(--display); text-decoration: none; color: var(--gold); }
+  .nav nav { display: flex; gap: 1.4rem; align-items: center; font-weight: 500; font-size: 1rem; }
+  .nav nav a { text-decoration: none; color: var(--muted); }
+  .nav nav a:hover { color: var(--cream); }
+  .nav .btn { min-height: 38px; padding: .35rem 1rem; }
+
+  section { padding: clamp(4rem, 9vw, 7rem) clamp(1rem, 4vw, 2.5rem); max-width: 1180px; margin: 0 auto; }
+  .head { display: grid; gap: 1rem; margin-bottom: 2.6rem; }
+  .head p { color: var(--muted); }
+
+  /* ---------- Portada ---------- */
+  .hero { min-height: 100svh; display: grid; grid-template-columns: 1.05fr 1fr; gap: clamp(1.5rem, 4vw, 3.5rem); align-items: center; padding-top: 7.5rem; }
+  .hero h1 {
+    font-size: clamp(2rem, 5.6vw, 4rem);
+    background: linear-gradient(100deg, var(--cream) 10%, var(--gold) 55%, var(--lilac) 100%);
+    -webkit-background-clip: text; background-clip: text; color: transparent;
+    padding-bottom: .3em;
+  }
+  .hero .lead { font-size: clamp(1.15rem, 2vw, 1.4rem); line-height: 1.5; margin-top: 1.4rem; }
+  .hero .sub { margin-top: .9rem; color: var(--muted); }
+  .cta { display: flex; flex-wrap: wrap; gap: .9rem; margin-top: 2rem; }
+  .hero > * { animation: rise .8s cubic-bezier(.2,.7,.2,1) both; }
+  .hero > *:nth-child(2) { animation-delay: .18s; }
+  @keyframes rise { from { opacity: 0; transform: translateY(26px); } }
+
+  .tilt { transform: perspective(1000px) rotateX(var(--rx, 0deg)) rotateY(var(--ry, 0deg)); transition: transform .18s ease-out; will-change: transform; }
+  .cover { padding: 12px; position: relative; }
+  .cover .art {
+    aspect-ratio: 5 / 4; border-radius: 14px; overflow: hidden;
+    background:
+      linear-gradient(rgba(255,255,255,.07) 1px, transparent 1px) 0 0 / 24px 24px,
+      linear-gradient(90deg, rgba(255,255,255,.07) 1px, transparent 1px) 0 0 / 24px 24px,
+      linear-gradient(135deg, #5b4b8a, #2a2150);
+  }
+  .cover img { width: 100%; height: 100%; object-fit: cover; image-rendering: pixelated; }
+  .chip {
+    position: absolute; left: -16px; bottom: 26px; padding: .5rem .9rem; border-radius: 12px;
+    font: 400 .62rem/1.5 var(--display); color: var(--cream);
+    background: rgba(30,27,46,.85); border: 1px solid var(--lilac);
+  }
+
+  /* ---------- Historia (scrollytelling) ---------- */
+  .story { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1.25fr); gap: 3rem; max-width: 1240px; }
+  .story .head { grid-column: 1 / -1; margin-bottom: 0; }
+  .steps { display: grid; }
+  .step { min-height: 82vh; display: flex; align-items: center; }
+  .step .card { padding: 1.7rem; display: grid; gap: .9rem; opacity: .4; transition: opacity .3s, border-color .3s; }
+  .step.active .card { opacity: 1; border-color: var(--gold); }
+  .step .n { font: 400 .68rem var(--display); color: var(--gold); }
+  .step ul { list-style: none; display: flex; flex-wrap: wrap; gap: .5rem; padding: 0; margin: .3rem 0 0; }
+  .step li { font-size: .92rem; padding: .2rem .7rem; border-radius: 999px; background: rgba(167,139,218,.22); border: 1px solid rgba(167,139,218,.5); }
+
+  .stage { position: sticky; top: 13vh; height: 74vh; display: grid; grid-template-rows: 1fr auto; gap: 1rem; align-self: start; }
+  .scene { perspective: 1700px; display: grid; place-items: center; min-height: 0; }
+  .plane { width: 100%; padding: 12px; transform-style: preserve-3d; transform: rotateX(58deg) rotateZ(-38deg) scale(.86); will-change: transform; }
+  .shot {
+    aspect-ratio: 16 / 9; border-radius: 12px; overflow: hidden; position: relative;
+    background:
+      linear-gradient(rgba(255,255,255,.07) 1px, transparent 1px) 0 0 / 28px 28px,
+      linear-gradient(90deg, rgba(255,255,255,.07) 1px, transparent 1px) 0 0 / 28px 28px,
+      linear-gradient(135deg, #3a2f66, #1e1b2e);
+  }
+  .shot img { width: 100%; height: 100%; object-fit: cover; image-rendering: pixelated; }
+  .hud { position: absolute; left: 12px; top: 12px; display: grid; grid-template-columns: repeat(4, auto); gap: .9rem; padding: .5rem .8rem; border-radius: 10px; background: rgba(91,75,138,.9); border: 2px solid var(--lilac); }
+  .meter { display: grid; grid-template-columns: auto 38px auto; gap: .4rem; align-items: center; font: 400 .5rem var(--display); }
+  .meter b { height: 7px; background: var(--ink-2); display: block; }
+  .meter i { display: block; height: 100%; width: 50%; transition: width .6s; }
+  .meter[data-k="valor"] i { background: #f5c542; } .meter[data-k="calidad"] i { background: #4fa3e0; }
+  .meter[data-k="animo"] i { background: #f29bb8; }  .meter[data-k="tiempo"] i { background: #6cc070; }
+  .tag { position: absolute; right: 12px; bottom: 12px; font: 400 .7rem var(--display); background: var(--ink-2); color: var(--gold); padding: .45rem .7rem; border-radius: 8px; border: 2px solid var(--gold); }
+  .arcade { padding: .9rem 1.1rem; }
+  .arcade h3 { font-size: .62rem; color: var(--teal); margin-bottom: .7rem; }
+  .arcade ol { list-style: none; margin: 0; padding: 0; display: flex; flex-wrap: wrap; gap: .4rem; }
+  .arcade li { font-size: .88rem; padding: .15rem .65rem; border-radius: 999px; border: 1px dashed rgba(255,255,255,.25); color: rgba(241,230,211,.4); transition: all .3s; }
+  .arcade li.on { color: var(--ink-2); background: var(--teal); border: 1px solid var(--teal); }
+
+  /* ---------- Equipo ---------- */
+  .cast { display: grid; grid-template-columns: repeat(6, 1fr); gap: 1.1rem; }
+  .person { padding: 1.4rem; display: grid; gap: .8rem; grid-column: span 2; align-content: start; }
+  .person:nth-child(1), .person:nth-child(4) { grid-column: span 3; }
+  .avatar { width: 64px; height: 64px; border-radius: 16px; position: relative; display: grid; place-items: center; font: 400 1.2rem var(--display); color: var(--ink-2); background: linear-gradient(135deg, var(--c1), var(--c2)); overflow: hidden; }
+  .avatar img { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; image-rendering: pixelated; background: var(--ink-2); }
+  .person .role { color: var(--teal); font-weight: 600; }
+  .person p { font-size: 1rem; color: var(--muted); }
+  .note { margin-top: 1.4rem; color: var(--muted); }
+
+  /* ---------- Que hay ---------- */
+  .feats { display: grid; grid-template-columns: 1.4fr 1fr; gap: 1.1rem; }
+  .feat { padding: 1.7rem; display: grid; gap: .8rem; align-content: start; }
+  .feat.wide { grid-row: span 2; }
+  .feat p { color: var(--muted); font-size: 1.02rem; }
+
+  /* ---------- Jugar ---------- */
+  .player { padding: 14px; }
+  .screen { position: relative; width: 100%; aspect-ratio: 16 / 9; border-radius: 12px; overflow: hidden; background: var(--ink-2); }
+  .screen iframe { position: absolute; left: 0; top: 0; width: 1280px; height: 720px; border: 0; transform-origin: top left; }
+  .launch {
+    position: absolute; inset: 0; display: grid; place-items: center; border: 0; cursor: pointer; color: var(--cream);
+    background: linear-gradient(rgba(20,17,31,.5), rgba(20,17,31,.78)), url("assets/cover.png") center / cover, linear-gradient(135deg, #5b4b8a, #1e1b2e);
+    image-rendering: pixelated;
+  }
+  .launch span { display: grid; gap: .8rem; justify-items: center; font: 400 .9rem var(--display); }
+  .launch .btn { font-size: 1.1rem; }
+  .links { display: flex; flex-wrap: wrap; gap: .9rem; margin-top: 1.2rem; }
+  .keys { display: grid; grid-template-columns: repeat(auto-fit, minmax(240px, 1fr)); gap: .6rem 2rem; margin: 2.2rem 0 0; padding: 0; }
+  .keys div { display: flex; gap: .7rem; align-items: baseline; }
+  .keys dt { font: 400 .62rem var(--display); background: rgba(255,255,255,.12); border: 1px solid rgba(255,255,255,.3); border-radius: 6px; padding: .3rem .5rem; white-space: nowrap; }
+  .keys dd { margin: 0; color: var(--muted); font-size: 1rem; }
+  .touch { color: var(--gold); margin-top: 1rem; }
+
+  /* ---------- Creditos ---------- */
+  .credits { padding: clamp(1.6rem, 4vw, 3rem); display: grid; grid-template-columns: repeat(3, 1fr); gap: 2rem; }
+  .credits h3 { color: var(--gold); margin-bottom: .8rem; }
+  .credits p { color: var(--cream); }
+  footer { text-align: center; padding: 2.5rem 1rem 3.5rem; color: var(--muted); font-size: .95rem; }
+
+  /* ---------- Adaptacion ---------- */
+  @media (max-width: 960px) {
+    .hero { grid-template-columns: 1fr; min-height: auto; }
+    .story { grid-template-columns: 1fr; }
+    .stage { display: none; }
+    .step { min-height: auto; padding: .6rem 0; }
+    .step .card { opacity: 1; }
+    .cast { grid-template-columns: 1fr 1fr; }
+    .person, .person:nth-child(1), .person:nth-child(4) { grid-column: span 1; }
+    .feats { grid-template-columns: 1fr; }
+    .feat.wide { grid-row: auto; }
+    .credits { grid-template-columns: 1fr; }
+    .nav nav a:not(.btn) { display: none; }
+  }
+  @media (max-width: 560px) { .cast { grid-template-columns: 1fr; } .chip { left: 8px; } }
+  @media (prefers-reduced-motion: reduce) {
+    html { scroll-behavior: auto; }
+    .aurora i, .hero > * { animation: none; }
+    .tilt, .plane { transition: none; }
+  }
+</style>
+</head>
+<body>
+
+<div class="aurora" aria-hidden="true"><i></i><i></i><i></i><i></i></div>
+
+<header class="nav glass">
+  <a class="brand" href="#inicio">ScrumQuest</a>
+  <nav aria-label="Principal">
+    <a href="#historia">Los 5 Sprints</a>
+    <a href="#equipo">El equipo</a>
+    <a href="#creditos">Créditos</a>
+    <a class="btn primary" href="#jugar">Jugar</a>
+  </nav>
+</header>
+
+<main>
+  <!-- ======== Portada ======== -->
+  <section id="inicio" class="hero">
+    <div>
+      <h1>ScrumQuest</h1>
+      <p class="lead">Eres Taro, un pasante que llega a un equipo de desarrollo de verdad. Decides, ves las consecuencias y entiendes por qué Scrum funciona.</p>
+      <p class="sub">Cinco Sprints, diez minijuegos y un glosario siempre a mano. Se juega en el navegador, gratis.</p>
+      <div class="cta">
+        <a class="btn primary" href="#jugar">Jugar ahora</a>
+        <a class="btn ghost" data-itch href="#" target="_blank" rel="noopener">Verlo en itch.io</a>
+      </div>
+    </div>
+    <div class="cover glass tilt" id="cover">
+      <div class="art"><img src="assets/cover.png" alt="Portada de ScrumQuest: Taro y su equipo en la oficina" onerror="this.remove()"></div>
+      <div class="chip">Sprint 1 · Lun 9:00 · 40 h libres</div>
+    </div>
+  </section>
+
+  <!-- ======== Historia ======== -->
+  <section id="historia" class="story">
+    <div class="head">
+      <h2>Cinco Sprints, una historia</h2>
+      <p>Cada Sprint es una semana de trabajo. Cada semana trae un reto distinto y desbloquea dos juegos nuevos en la arcade de la oficina.</p>
+    </div>
+
+    <div class="steps">
+      <article class="step" data-i="0"><div class="card glass">
+        <span class="n">Sprint 1</span><h3>Tu primer día</h3>
+        <p>Scrumy, el robot guía, te enseña la oficina. Sofía, la Product Owner, te muestra el Product Backlog. Mateo, el Scrum Master, dirige la Planning, la Daily, la Review y la Retrospectiva.</p>
+        <ul><li>Product Backlog</li><li>Objetivo del Sprint</li><li>Definición de Terminado</li><li>Daily</li></ul>
+      </div></article>
+      <article class="step" data-i="1"><div class="card glass">
+        <span class="n">Sprint 2</span><h3>Refinar y estimar</h3>
+        <p>Escribes historias de usuario con criterios de aceptación y estimas con Planning Poker. Un error de la semana anterior te enseña por qué hay que probar antes de entregar.</p>
+        <ul><li>Historias de usuario</li><li>Criterios de aceptación</li><li>Planning Poker</li></ul>
+      </div></article>
+      <article class="step" data-i="2"><div class="card glass">
+        <span class="n">Sprint 3</span><h3>Imprevistos</h3>
+        <p>Aparece un impedimento, dos compañeros chocan y el cliente cambia un requisito a mitad del Sprint. Tú decides cómo reaccionar.</p>
+        <ul><li>Impedimentos</li><li>Conflictos</li><li>Cambios de requisito</li></ul>
+      </div></article>
+      <article class="step" data-i="3"><div class="card glass">
+        <span class="n">Sprint 4</span><h3>Calidad primero</h3>
+        <p>La deuda técnica se acumula, el servidor de pruebas se cae y un error crítico aparece en plena Review. Descubres qué significa que algo esté de verdad terminado.</p>
+        <ul><li>Deuda técnica</li><li>Integración</li><li>Definición de Terminado</li></ul>
+      </div></article>
+      <article class="step" data-i="4"><div class="card glass">
+        <span class="n">Sprint 5</span><h3>Entrega final</h3>
+        <p>Con poco tiempo, priorizas por valor, replanteas ante una fecha adelantada y entregas «El Reino de los Secretos». Tus decisiones definen el final.</p>
+        <ul><li>Priorizar por valor</li><li>Entrega</li><li>Retrospectiva final</li></ul>
+      </div></article>
+    </div>
+
+    <div class="stage" aria-hidden="true">
+      <div class="scene">
+        <div class="plane glass" id="plane">
+          <div class="shot">
+            <img src="assets/oficina.png" alt="" onerror="this.remove()">
+            <div class="hud">
+              <div class="meter" data-k="valor"><span>VAL</span><b><i></i></b><em>50</em></div>
+              <div class="meter" data-k="calidad"><span>CAL</span><b><i></i></b><em>50</em></div>
+              <div class="meter" data-k="animo"><span>ANI</span><b><i></i></b><em>50</em></div>
+              <div class="meter" data-k="tiempo"><span>TIE</span><b><i></i></b><em>100</em></div>
+            </div>
+            <div class="tag" id="tag">Sprint 1</div>
+          </div>
+        </div>
+      </div>
+      <div class="arcade glass">
+        <h3>Arcade desbloqueada</h3>
+        <ol id="arcade"></ol>
+      </div>
+    </div>
+  </section>
+
+  <!-- ======== Equipo ======== -->
+  <section id="equipo">
+    <div class="head">
+      <h2>Conoce al equipo</h2>
+      <p>Cada personaje representa un rol de Scrum. Hablar con ellos es la forma de aprender qué hace cada uno.</p>
+    </div>
+    <div class="cast">
+      <article class="person glass tilt"><div class="avatar" style="--c1:#e0803a;--c2:#f5c542">T<img src="assets/personajes/taro.png" alt="" onerror="this.remove()"></div><h3>Taro</h3><span class="role">Tú, el pasante</span><p>Llegas sin saber nada de Scrum. Tus respuestas cambian el Valor, la Calidad, el Ánimo y el Tiempo del proyecto.</p></article>
+      <article class="person glass tilt"><div class="avatar" style="--c1:#dfe9f5;--c2:#6fd6c8">S<img src="assets/personajes/scrumy.png" alt="" onerror="this.remove()"></div><h3>Scrumy</h3><span class="role">Robot guía</span><p>Te acompaña, te marca el siguiente objetivo y te explica lo que acabas de vivir.</p></article>
+      <article class="person glass tilt"><div class="avatar" style="--c1:#e8447a;--c2:#f29bb8">S<img src="assets/personajes/sofia.png" alt="" onerror="this.remove()"></div><h3>Sofía</h3><span class="role">Product Owner</span><p>Decide qué se construye y en qué orden. Cuida el Product Backlog.</p></article>
+      <article class="person glass tilt"><div class="avatar" style="--c1:#b9a3f0;--c2:#5b4b8a">M<img src="assets/personajes/mateo.png" alt="" onerror="this.remove()"></div><h3>Mateo</h3><span class="role">Scrum Master</span><p>Ayuda al equipo a aplicar Scrum y a quitar los obstáculos. No manda: facilita.</p></article>
+      <article class="person glass tilt"><div class="avatar" style="--c1:#2fb6a3;--c2:#1f6f7a">L<img src="assets/personajes/leo.png" alt="" onerror="this.remove()"></div><h3>Leo</h3><span class="role">Developer</span><p>Programa, prueba y deja las tareas realmente terminadas.</p></article>
+      <article class="person glass tilt"><div class="avatar" style="--c1:#f2c76b;--c2:#a8693a">N<img src="assets/personajes/nina.png" alt="" onerror="this.remove()"></div><h3>Nina</h3><span class="role">Cliente</span><p>Pide el producto y da su opinión en la Sprint Review. Su satisfacción importa.</p></article>
+    </div>
+    <p class="note">Ana, Dani e Iván, otros tres Developers, se unen al equipo en los Sprints siguientes.</p>
+  </section>
+
+  <!-- ======== Que hay ======== -->
+  <section id="que-hay">
+    <div class="head"><h2>Aprendes haciendo</h2></div>
+    <div class="feats">
+      <article class="feat glass wide"><h3>Decisiones con consecuencias</h3><p>No hay respuestas obvias. Cada elección mueve cuatro medidores y puede cambiar cómo termina el proyecto. Después, Scrumy te explica por qué funcionó o por qué no.</p><p>Las preguntas tienen varias versiones, así que dos partidas nunca son idénticas.</p></article>
+      <article class="feat glass"><h3>Diez minijuegos</h3><p>Cazar bugs, ordenar el backlog, escribir comandos, memorizar un pipeline… Se desbloquean con cada Sprint y se pueden rejugar en la arcade.</p></article>
+      <article class="feat glass"><h3>Glosario en los libreros</h3><p>42 términos de Scrum y de programación explicados con palabras sencillas.</p></article>
+    </div>
+  </section>
+
+  <!-- ======== Jugar ======== -->
+  <section id="jugar">
+    <div class="head">
+      <h2>Juega en el navegador</h2>
+      <p>Necesitas un teclado. Haz clic dentro del juego para que responda a las teclas. Una partida completa dura entre 40 y 60 minutos.</p>
+    </div>
+    <div class="player glass">
+      <div class="screen" id="screen">
+        <iframe id="game" title="ScrumQuest" allow="fullscreen; autoplay" allowfullscreen></iframe>
+        <button class="launch" id="launch" type="button" aria-label="Cargar el juego">
+          <span>Taro te espera<span class="btn primary">Cargar el juego</span></span>
+        </button>
+      </div>
+    </div>
+    <div class="links">
+      <a class="btn ghost" href="play/" target="_blank" rel="noopener">Abrir en otra pestaña</a>
+      <a class="btn ghost" data-itch href="#" target="_blank" rel="noopener">Jugar en itch.io</a>
+    </div>
+    <p class="touch" id="touch" hidden>Parece que usas una pantalla táctil. ScrumQuest se juega con teclado: ábrelo desde una computadora.</p>
+    <dl class="keys">
+      <div><dt>WASD</dt><dd>Caminar (o las flechas)</dd></div>
+      <div><dt>Shift</dt><dd>Correr</dd></div>
+      <div><dt>E</dt><dd>Interactuar o sentarte</dd></div>
+      <div><dt>Q</dt><dd>Hablar con Scrumy</dd></div>
+      <div><dt>Tab</dt><dd>Tablero del Sprint</dd></div>
+      <div><dt>1 a 4</dt><dd>Elegir una respuesta</dd></div>
+      <div><dt>Espacio</dt><dd>Saltar el texto</dd></div>
+      <div><dt>P</dt><dd>Menú y pausa</dd></div>
+      <div><dt>+ y -</dt><dd>Volumen</dd></div>
+      <div><dt>M</dt><dd>Silenciar</dd></div>
+    </dl>
+  </section>
+
+  <!-- ======== Creditos ======== -->
+  <section id="creditos">
+    <div class="head"><h2>Créditos</h2></div>
+    <div class="credits glass">
+      <div><h3>Desarrollo</h3><p>Francia Andrea Marin Moron<br>Hugo Camilo Cussi Suxo<br>Felipe Uriel Estevez Martinez</p></div>
+      <div><h3>Docente</h3><p>Marco Antonio Avendaño Ajata</p></div>
+      <div><h3>Universidad</h3><p>Universidad Privada del Valle<br>UNIVALLE, La Paz, Bolivia</p></div>
+    </div>
+  </section>
+</main>
+
+<footer>ScrumQuest · Proyecto universitario · UNIVALLE, La Paz, Bolivia · 2026</footer>
+
+<script>
+(() => {
+  // ====== Ajusta estas dos lineas ======
+  const ITCH_URL = "http://franciamarin911.itch.io/scrumquest";
+  const GAME_URL = "play/";
+  // =====================================
+
+  const reduce = matchMedia("(prefers-reduced-motion: reduce)").matches;
+  document.querySelectorAll("[data-itch]").forEach(a => a.href = ITCH_URL);
+
+  // Inclinacion 3D al pasar el mouse
+  if (!reduce) document.querySelectorAll(".tilt").forEach(el => {
+    el.addEventListener("pointermove", e => {
+      const r = el.getBoundingClientRect();
+      const x = (e.clientX - r.left) / r.width - .5, y = (e.clientY - r.top) / r.height - .5;
+      el.style.setProperty("--ry", (x * 12).toFixed(2) + "deg");
+      el.style.setProperty("--rx", (-y * 12).toFixed(2) + "deg");
+    });
+    el.addEventListener("pointerleave", () => { el.style.setProperty("--ry", "0deg"); el.style.setProperty("--rx", "0deg"); });
+  });
+
+  // ====== Scrollytelling ======
+  const METERS = [[50,50,50,100],[62,56,50,100],[66,60,46,100],[72,66,52,100],[84,74,60,100]];
+  const GAMES = [["Caza-bugs",1],["Ordena el Backlog",1],["Código al vuelo",2],["Planning Poker",2],["Pipeline",3],["¿Impedimento o no?",3],["Esquiva los errores",4],["Arma la DoD",4],["Despliegue final",5],["Retro de post-its",5]];
+  const arcade = document.getElementById("arcade");
+  GAMES.forEach(([name, s]) => { const li = document.createElement("li"); li.textContent = name; li.dataset.s = s; arcade.appendChild(li); });
+
+  const steps = [...document.querySelectorAll(".step")];
+  const meters = [...document.querySelectorAll(".meter")];
+  const tag = document.getElementById("tag");
+
+  function setActive(i) {
+    steps.forEach((s, k) => s.classList.toggle("active", k === i));
+    tag.textContent = "Sprint " + (i + 1);
+    meters.forEach((m, k) => { m.querySelector("i").style.width = METERS[i][k] + "%"; m.querySelector("em").textContent = METERS[i][k]; });
+    arcade.querySelectorAll("li").forEach(li => li.classList.toggle("on", +li.dataset.s <= i + 1));
+  }
+  setActive(0);
+  const io = new IntersectionObserver(es => es.forEach(e => { if (e.isIntersecting) setActive(steps.indexOf(e.target)); }),
+    { rootMargin: "-45% 0px -45% 0px" });
+  steps.forEach(s => io.observe(s));
+
+  // La oficina se endereza a medida que avanzas por los Sprints
+  const story = document.getElementById("historia"), plane = document.getElementById("plane");
+  let ticking = false;
+  function tilt() {
+    ticking = false;
+    const r = story.getBoundingClientRect();
+    const p = reduce ? 1 : Math.min(1, Math.max(0, -r.top / Math.max(1, r.height - innerHeight)));
+    plane.style.transform = `rotateX(${58 - p * 40}deg) rotateZ(${-38 + p * 34}deg) scale(${.86 + p * .14})`;
+  }
+  addEventListener("scroll", () => { if (!ticking) { ticking = true; requestAnimationFrame(tilt); } }, { passive: true });
+  addEventListener("resize", tilt);
+  tilt();
+
+  // ====== Juego embebido ======
+  const screen = document.getElementById("screen"), frame = document.getElementById("game"), launch = document.getElementById("launch");
+  function fit() { frame.style.transform = "scale(" + (screen.clientWidth / 1280) + ")"; }
+  addEventListener("resize", fit);
+  fit();
+  launch.addEventListener("click", () => { frame.src = GAME_URL; launch.hidden = true; frame.focus(); });
+  if (matchMedia("(pointer: coarse)").matches) document.getElementById("touch").hidden = false;
+})();
+</script>
+</body>
+</html>
