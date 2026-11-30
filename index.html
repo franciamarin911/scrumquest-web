@@ -96,12 +96,12 @@
   .fx { font: 400 1.1rem var(--hud); color: var(--muted); background: none; border: 1px solid var(--violet); border-radius: 4px; padding: 0 .5rem; cursor: pointer; }
   .bar { position: fixed; z-index: 61; top: 0; left: 0; height: 3px; width: 0; background: linear-gradient(90deg, var(--n-pink), var(--n-gold), var(--n-teal)); box-shadow: 0 0 12px var(--n-gold); }
 
-  section { padding: clamp(4rem, 9vw, 7rem) clamp(1rem, 4vw, 2.5rem); max-width: 1200px; margin: 0 auto; }
-  .head { display: grid; gap: 1rem; margin-bottom: 2.6rem; }
+  section { padding: clamp(2.2rem, 4.5vw, 3.6rem) clamp(1rem, 3vw, 2rem); max-width: 1320px; margin: 0 auto; }
+  .head { display: grid; gap: .7rem; margin-bottom: 1.6rem; }
   .head p { color: var(--muted); }
 
   /* ===== Portada ===== */
-  .hero { min-height: 100svh; display: grid; grid-template-columns: 1.05fr 1fr; gap: clamp(1.5rem, 4vw, 3.5rem); align-items: center; padding-top: 7rem; position: relative; }
+  .hero { min-height: auto; display: grid; grid-template-columns: 1.05fr 1fr; gap: clamp(1.5rem, 4vw, 3.5rem); align-items: center; padding-top: 6rem; padding-bottom: 1.2rem; position: relative; }
   .press { font: 400 .8rem var(--px); margin-bottom: 1.4rem; }
   .title { font: 400 clamp(2rem, 6vw, 4.2rem)/1.15 var(--px); position: relative; margin: 0 0 1rem; }
   .glitch { position: relative; display: inline-block; }
@@ -154,8 +154,18 @@
   .lvl-view { padding: 1.3rem; display: grid; gap: 1rem; position: sticky; top: 96px; }
   .lvl-screen { aspect-ratio: 16/9; border-radius: 4px; position: relative; overflow: hidden; border: 2px solid var(--n-teal);
     background: linear-gradient(135deg, #3a2f66, #1e1b2e); box-shadow: 0 0 20px rgba(70,240,214,.3); }
-  .lvl-screen img { width: 100%; height: 100%; object-fit: cover; image-rendering: pixelated; }
-  .lvl-tag { position: absolute; right: 8px; bottom: 8px; font: 400 .65rem var(--px); background: var(--ink2); color: var(--n-gold); padding: .4rem .6rem; border: 2px solid var(--n-gold); }
+  .lvl-screen img { position: relative; z-index: 1; width: 100%; height: 100%; object-fit: cover; image-rendering: pixelated; }
+  .lvl-tag { z-index: 2; position: absolute; right: 8px; bottom: 8px; font: 400 .65rem var(--px); background: var(--ink2); color: var(--n-gold); padding: .4rem .6rem; border: 2px solid var(--n-gold); }
+  .lvl-fallback { position: absolute; inset: 0; display: grid; place-items: center; font: 400 1.6rem var(--px); color: rgba(255,255,255,.16); }
+  .thumbs { display: flex; gap: .6rem; }
+  .thumbs button { padding: 0; width: 120px; aspect-ratio: 16/9; border: 2px solid var(--violet); border-radius: 4px; overflow: hidden; cursor: pointer; background: #0d0a18; }
+  .thumbs button[aria-pressed="true"] { border-color: var(--n-gold); box-shadow: 0 0 14px rgba(255,216,74,.5); }
+  .thumbs img { width: 100%; height: 100%; object-fit: cover; image-rendering: pixelated; display: block; }
+  .shots { overflow: hidden; padding: 1.1rem 0; }
+  .shots-track { display: flex; gap: 1rem; width: max-content; animation: scroll 70s linear infinite; }
+  .shots-track:hover { animation-play-state: paused; }
+  .shots figure { margin: 0; flex: none; width: 320px; aspect-ratio: 16/9; padding: 6px; }
+  .shots img { width: 100%; height: 100%; object-fit: cover; image-rendering: pixelated; border-radius: 3px; display: block; }
   .chips { display: flex; flex-wrap: wrap; gap: .45rem; margin: 0; padding: 0; list-style: none; }
   .chips li { font: 400 1.2rem var(--hud); padding: 0 .65rem; border-radius: 3px; border: 1px solid var(--lilac); background: rgba(167,139,218,.18); }
   .chips.games li { border-color: var(--n-teal); background: rgba(70,240,214,.14); color: #b7fff4; }
@@ -170,10 +180,11 @@
   .cast { display: grid; grid-template-columns: 1.1fr 1fr; gap: 1.4rem; align-items: start; }
   .roster { display: grid; grid-template-columns: repeat(3, 1fr); gap: .8rem; }
   .char { cursor: pointer; padding: .7rem; display: grid; gap: .4rem; justify-items: center; color: var(--cream); font: 400 1.25rem var(--hud); }
-  .char canvas { width: 84px; height: 84px; image-rendering: pixelated; }
+  .char canvas, .char img { width: 84px; height: 84px; object-fit: contain; image-rendering: pixelated; }
   .char:hover { border-color: var(--n-pink); } .char[aria-pressed="true"] { border-color: var(--n-gold); box-shadow: 0 0 0 2px var(--ink2), 0 0 24px rgba(255,216,74,.45); transform: translateY(-3px); }
   .char-card { padding: 1.5rem; display: grid; gap: .9rem; justify-items: start; }
-  .char-card canvas { width: 144px; height: 144px; image-rendering: pixelated; border: 2px solid var(--n-pink); background: #0d0a18; box-shadow: 0 0 24px rgba(255,95,162,.35); }
+  .bigpic { width: 168px; height: 168px; border: 2px solid var(--n-pink); background: #0d0a18; box-shadow: 0 0 24px rgba(255,95,162,.35); display: grid; place-items: center; }
+  .bigpic img, .bigpic canvas { width: 100%; height: 100%; object-fit: contain; image-rendering: pixelated; }
   .quote { font: 400 1.5rem/1.3 var(--hud); color: #ffe27a; }
   .learn { color: var(--muted); }
 
@@ -223,7 +234,7 @@
   }
   @media (max-width: 600px) { .feats { grid-template-columns: 1fr; } .stats .score-l { display: none; } .meters { grid-template-columns: 1fr; } .spec div { grid-template-columns: 1fr; gap: 0; } }
   @media (prefers-reduced-motion: reduce) {
-    html { scroll-behavior: auto; } * { animation: none !important; transition: none !important; } .track { transform: none; flex-wrap: wrap; width: auto; }
+    html { scroll-behavior: auto; } * { animation: none !important; transition: none !important; } .track, .shots-track { transform: none; flex-wrap: wrap; width: auto; }
   }
 </style>
 </head>
@@ -269,6 +280,7 @@
   </section>
 
   <div class="ticker" aria-hidden="true"><div class="track" id="track"></div></div>
+  <div class="shots" id="shots" aria-label="Capturas del juego" hidden><div class="shots-track" id="shotsTrack"></div></div>
 
   <!-- ======== Que obtienes ======== -->
   <section id="obtienes">
@@ -289,7 +301,8 @@
     <div class="levels">
       <div class="lvl-list" role="tablist" aria-label="Sprints" id="lvlList"></div>
       <div class="hudbox lvl-view" aria-live="polite">
-        <div class="lvl-screen"><img src="assets/oficina.png" alt="" onerror="this.remove()"><span class="lvl-tag" id="lvlTag">SPRINT 1</span></div>
+        <div class="lvl-screen"><span class="lvl-fallback" id="lvlFb">SPRINT 1</span><img id="lvlImg" alt="Captura del Sprint"><span class="lvl-tag" id="lvlTag">SPRINT 1</span></div>
+        <div class="thumbs" id="thumbs"></div>
         <h3 class="gold" id="lvlTitle"></h3>
         <p id="lvlText"></p>
         <div><div class="sub-l">Lo que aprendes</div><ul class="chips" id="lvlChips"></ul></div>
@@ -311,7 +324,7 @@
     <div class="cast">
       <div class="roster" id="roster"></div>
       <div class="hudbox char-card" aria-live="polite">
-        <canvas id="bigChar" width="12" height="12"></canvas>
+        <div class="bigpic"><img id="bigImg" alt=""><canvas id="bigChar" width="12" height="12"></canvas></div>
         <h3 class="gold" id="cName"></h3>
         <span class="teal" id="cRole" style="font:400 1.4rem var(--hud)"></span>
         <p class="quote" id="cQuote"></p>
@@ -478,8 +491,40 @@
     $("lvlChips").innerHTML = l.c.map(c => "<li>" + c + "</li>").join("");
     $("lvlGames").innerHTML = l.g.map(c => "<li>" + c + "</li>").join("");
     meters.forEach((m, k) => { m.querySelector("i").style.width = l.m[k] + "%"; m.querySelector("em").textContent = l.m[k]; });
+    showShots(i);
+  }
+  const lvlImg = $("lvlImg"), thumbs = $("thumbs");
+  function showShot(src) {
+    lvlImg.style.visibility = "hidden";
+    lvlImg.onload = () => { lvlImg.style.visibility = "visible"; };
+    lvlImg.onerror = () => { lvlImg.style.visibility = "hidden"; };
+    lvlImg.src = src;
+  }
+  function showShots(i) {
+    $("lvlFb").textContent = "SPRINT " + (i + 1);
+    thumbs.innerHTML = "";
+    ["a", "b"].forEach((k, n) => {
+      const src = "assets/sprints/sprint" + (i + 1) + "-" + k + ".png";
+      const b = document.createElement("button"); b.type = "button"; b.setAttribute("aria-label", "Captura " + (n + 1));
+      const im = new Image(); im.alt = ""; im.onerror = () => b.remove(); im.src = src; b.appendChild(im);
+      b.addEventListener("click", () => { [...thumbs.children].forEach(x => x.setAttribute("aria-pressed", x === b)); showShot(src); beep(700, .06); });
+      if (n === 0) b.setAttribute("aria-pressed", "true");
+      thumbs.appendChild(b);
+    });
+    showShot("assets/sprints/sprint" + (i + 1) + "-a.png");
   }
   pick(0);
+
+  // ---- Tira de capturas bajo la portada (solo con las imagenes que existan) ----
+  const SH = [];
+  for (let n = 1; n <= 5; n++) ["a", "b"].forEach(k => SH.push("assets/sprints/sprint" + n + "-" + k + ".png"));
+  Promise.all(SH.map(s => new Promise(r => { const im = new Image(); im.onload = () => r(s); im.onerror = () => r(null); im.src = s; })))
+    .then(ok => {
+      const g = ok.filter(Boolean); if (!g.length) return;
+      let half = []; while (half.length < 6) half = half.concat(g);
+      $("shotsTrack").innerHTML = half.concat(half).map(s => '<figure class="hudbox"><img src="' + s + '" alt="Captura de ScrumQuest" loading="lazy"></figure>').join("");
+      $("shots").hidden = false;
+    });
 
   // ---- Personajes en pixel art (se dibujan en un canvas de 12 x 12) ----
   const BASE = ["...KKKKKK...", "..KHHHHHHK..", ".KHHhhHHHHK.", ".KHSSSSSSHK.", ".KSSSSSSSSK.", ".KSEESSEESK.", ".KSEESSEESK.", ".KSSSMMSSSK.", "..KSSSSSSK..", "..KKCCCCKK..", ".KCCCCCCCCK.", ".KCCCccCCCK."];
@@ -492,8 +537,21 @@
     { n: "Sofía", r: "Product Owner", q: "Lo más importante va primero.", l: "Product Backlog, prioridades, valor y objetivos del producto.", map: mk({ 1: "..KHHHHHHKHH", 2: ".KHHhhHHHHKH", 3: ".KHSSSSSSHKH", 4: ".KSSSSSSSSKH" }), p: { H: "#e8447a", h: "#f58fb1", C: "#8e5bd0" } },
     { n: "Mateo", r: "Scrum Master", q: "Yo no mando: ayudo al equipo a avanzar.", l: "Planning, Daily, Review, Retrospectiva y cómo quitar obstáculos.", map: mk({ 0: "..KK.KK.KK.." }), p: { H: "#d9d2f0", h: "#ffffff", C: "#5b4b8a" } },
     { n: "Leo", r: "Developer", q: "Si no está probado, no está terminado.", l: "Calidad, pruebas, deuda técnica y Definición de Terminado.", map: mk({ 2: ".KHHAAAAHHK.", 4: "AKSSSSSSSSKA", 5: "AKSEESSEESKA", 6: "AKSEESSEESKA" }), p: { H: "#1f6f7a", h: "#2fb6a3", A: "#a78bda", C: "#2fa37a" } },
-    { n: "Nina", r: "Cliente", q: "Quiero ver el producto funcionando.", l: "Cómo se piden cambios y por qué importa lo que el cliente valora.", map: mk({ 5: "KHSEESSEESHK", 6: "KHSEESSEESHK", 7: "KHSSSMMSSSHK", 8: "KHHSSSSSSHHK", 9: "KHHKCCCCKHHK" }), p: { H: "#f2c76b", h: "#ffe7a8", C: "#7a1f3d" } }
+    { n: "Nina", r: "Cliente", q: "Quiero ver el producto funcionando.", l: "Cómo se piden cambios y por qué importa lo que el cliente valora.", map: mk({ 5: "KHSEESSEESHK", 6: "KHSEESSEESHK", 7: "KHSSSMMSSSHK", 8: "KHHSSSSSSHHK", 9: "KHHKCCCCKHHK" }), p: { H: "#f2c76b", h: "#ffe7a8", C: "#7a1f3d" } },
+    { n: "Ana", r: "Developer", q: "Trabajar en pareja ahorra errores.", l: "Programación en pareja y revisión del trabajo del equipo.", map: mk({ 0: "..KK.KK.KK.." }), p: { H: "#2f9e6e", h: "#6fd6c8", C: "#2fa37a" } },
+    { n: "Dani", r: "Developer", q: "Avisar a tiempo evita problemas grandes.", l: "Por qué los bloqueos se avisan desde la Daily.", map: mk({ 2: ".KHHAAAAHHK." }), p: { H: "#4a6fd0", h: "#8aa8ff", A: "#1e1b2e", C: "#3b6fd0" } },
+    { n: "Iván", r: "Developer", q: "Una tarea bien terminada vale más que tres a medias.", l: "Definición de Terminado y calidad en cada entrega.", map: mk({}), p: { H: "#d9822b", h: "#ffb25a", C: "#8e5bd0" } }
   ];
+  const FILES = ["Taro", "Scrumy", "Sofia", "Mateo", "Leo", "Nina", "Ana", "Dani", "Ivan"];
+  // Usa assets/personajes/<Nombre>.png; si no existe, dibuja el personaje en pixeles
+  function portrait(i, img, cv) {
+    const f = FILES[i], tries = ["assets/personajes/" + f + ".png", "assets/personajes/" + f.toLowerCase() + ".png"];
+    let k = 0;
+    cv.style.display = "none"; img.style.display = "";
+    img.onload = () => { img.style.display = ""; cv.style.display = "none"; };
+    img.onerror = () => { if (++k < tries.length) img.src = tries[k]; else { img.style.display = "none"; cv.style.display = ""; } };
+    img.src = tries[0];
+  }
   function shade(hex, f) {
     const n = parseInt(hex.slice(1), 16), m = v => Math.max(0, Math.min(255, Math.round(v * (1 + f))));
     return "#" + ((1 << 24) + (m((n >> 16) & 255) << 16) + (m((n >> 8) & 255) << 8) + m(n & 255)).toString(16).slice(1);
@@ -507,15 +565,15 @@
   const roster = $("roster");
   CH.forEach((c, i) => {
     const b = document.createElement("button"); b.type = "button"; b.className = "char hudbox";
-    const cv = document.createElement("canvas"); draw(cv, c);
-    b.append(cv, document.createTextNode(c.n));
+    const cv = document.createElement("canvas"), im = new Image(); draw(cv, c); im.alt = ""; portrait(i, im, cv);
+    b.append(im, cv, document.createTextNode(c.n));
     b.addEventListener("click", () => { selectChar(i); beep(520 + i * 70, .09); });
     roster.appendChild(b);
   });
   function selectChar(i) {
     const c = CH[i];
     [...roster.children].forEach((b, k) => b.setAttribute("aria-pressed", k === i));
-    draw($("bigChar"), c);
+    draw($("bigChar"), c); portrait(i, $("bigImg"), $("bigChar"));
     $("cName").textContent = c.n; $("cRole").textContent = c.r;
     $("cQuote").textContent = "«" + c.q + "»"; $("cLearn").textContent = "Te enseña: " + c.l;
   }
