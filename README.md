@@ -1,119 +1,151 @@
 <div align="center">
 
-<img src="assets/cover.png" alt="ScrumQuest: Taro y su equipo en la oficina" width="560">
+<img src="assets/banner.svg" alt="ScrumQuest: aprende Scrum jugando" width="100%">
 
-# ScrumQuest
+<br>
 
-### Aprende Scrum jugando
+### 🕹️ El videojuego que te enseña **Scrum** sin que se sienta como una clase
 
-Eres **Taro**, un pasante que llega a un equipo de desarrollo de verdad.
-Decides, ves las consecuencias y entiendes por qué Scrum funciona.
+**GRATIS · SIN INSTALAR · 100 % EN ESPAÑOL · 5 SPRINTS · 10 MINIJUEGOS**
 
-[![Jugar en el navegador](https://img.shields.io/badge/%E2%96%B6%20Jugar%20ahora-F5C542?style=for-the-badge&labelColor=1E1B2E)](https://franciamarin911.github.io/scrumquest-web/)
-[![Ver en itch.io](https://img.shields.io/badge/itch.io-FA5C5C?style=for-the-badge&logo=itchdotio&logoColor=white)](https://franciamarin911.itch.io/scrumquest)
+<br>
 
-![Unity 6](https://img.shields.io/badge/Unity-6-222C37?logo=unity&logoColor=white)
-![C#](https://img.shields.io/badge/C%23-239120?logo=csharp&logoColor=white)
-![WebGL](https://img.shields.io/badge/WebGL-990000?logo=webgl&logoColor=white)
-![Pixel art](https://img.shields.io/badge/arte-pixel%20art-A78BDA)
-![Idioma](https://img.shields.io/badge/idioma-espa%C3%B1ol-5B4B8A)
-![UNIVALLE](https://img.shields.io/badge/UNIVALLE-La%20Paz%2C%20Bolivia-1E1B2E)
+[![JUGAR AHORA](https://img.shields.io/badge/▶_JUGAR_AHORA-FFD84A?style=for-the-badge&labelColor=1E1B2E&color=FFD84A)](https://franciamarin911.github.io/scrumquest-web/)
+[![ITCH.IO](https://img.shields.io/badge/ITCH.IO-FF5FA2?style=for-the-badge&logo=itchdotio&logoColor=white&labelColor=1E1B2E)](https://franciamarin911.itch.io/scrumquest)
+[![REPOSITORIO](https://img.shields.io/badge/GITHUB-46F0D6?style=for-the-badge&logo=github&logoColor=1E1B2E&labelColor=1E1B2E)](https://github.com/franciamarin911/scrumquest-web)
+
+![Unity 6](https://img.shields.io/badge/Unity-6-222C37?style=flat-square&logo=unity&logoColor=white)
+![C#](https://img.shields.io/badge/C%23-9B4F96?style=flat-square&logo=csharp&logoColor=white)
+![WebGL](https://img.shields.io/badge/WebGL-B58CFF?style=flat-square&logo=webgl&logoColor=1E1B2E)
+![Pixel art](https://img.shields.io/badge/arte-pixel_art-FF5FA2?style=flat-square&labelColor=1E1B2E)
+![Idioma](https://img.shields.io/badge/idioma-español-FFD84A?style=flat-square&labelColor=1E1B2E)
+![Precio](https://img.shields.io/badge/precio-GRATIS-46F0D6?style=flat-square&labelColor=1E1B2E)
+![UNIVALLE](https://img.shields.io/badge/UNIVALLE-La_Paz,_Bolivia-5B4B8A?style=flat-square)
+
+<br>
+
+<img src="assets/cover.png" alt="Portada de ScrumQuest: Taro y su equipo en la oficina" width="560">
 
 </div>
 
----
+<img src="assets/divider.svg" alt="" width="100%">
 
-## ✨ ¿De qué trata?
+## 🎮 ¿De qué trata?
 
-**ScrumQuest** es un videojuego educativo en pixel art. Eres un pasante nuevo en un equipo que desarrolla un videojuego llamado **«El Reino de los Secretos»**. Durante **cinco Sprints** trabajas con la Product Owner, el Scrum Master, los Developers y el cliente. Cada conversación te obliga a decidir, y cada decisión mueve cuatro medidores:
+Eres **Taro**, un pasante que llega a un equipo que desarrolla un videojuego llamado **«El Reino de los Secretos»**. Durante **cinco Sprints** trabajas con la Product Owner, el Scrum Master, los Developers y el cliente.
+
+Cada conversación te obliga a decidir. Cada decisión mueve **cuatro medidores**. Y tras cada una, **Scrumy**, el robot guía, te explica por qué funcionó o por qué no.
+
+```
+╔═══════════════════════════════════════════════════════════════╗
+║  ★ VALOR  ████████░░     🛡 CALIDAD  ███████░░░                ║
+║  ♥ ÁNIMO  ██████░░░░     ⏱ TIEMPO   ██████████                ║
+║                                                               ║
+║  SPRINT 1 · LUN 9:00 · 40 H LIBRES           ▶ PRESS START    ║
+╚═══════════════════════════════════════════════════════════════╝
+```
 
 | Medidor | Qué representa |
-|---|---|
-| ⭐ **Valor** | Cuánto aprovecha el cliente lo que se construye |
-| 🛡️ **Calidad** | Qué tan bien probado y terminado está el producto |
-| 💗 **Ánimo** | Cómo se siente el equipo |
-| 🕐 **Tiempo** | Las horas que quedan en el Sprint |
+|:---:|---|
+| ![](https://img.shields.io/badge/★_VALOR-F5C542?style=flat-square&labelColor=1E1B2E) | Cuánto aprovecha el cliente lo que se construye |
+| ![](https://img.shields.io/badge/🛡_CALIDAD-4FA3E0?style=flat-square&labelColor=1E1B2E) | Qué tan bien probado y terminado está el producto |
+| ![](https://img.shields.io/badge/♥_ÁNIMO-F29BB8?style=flat-square&labelColor=1E1B2E) | Cómo se siente el equipo |
+| ![](https://img.shields.io/badge/⏱_TIEMPO-6CC070?style=flat-square&labelColor=1E1B2E) | Las horas que quedan en el Sprint |
 
-No hay respuestas obvias: tras cada decisión, **Scrumy**, el robot guía, te explica por qué funcionó o por qué no. Al terminar, el final del proyecto depende de lo que hiciste.
+<img src="assets/divider.svg" alt="" width="100%">
 
-## 🎮 Juega
+## ⭐ Lo que te llevas
 
-| Dónde | Enlace |
-|---|---|
-| 🌐 Navegador (GitHub Pages) | https://franciamarin911.github.io/scrumquest-web/ |
-| 🕹️ itch.io | https://franciamarin911.itch.io/scrumquest |
+| | | |
+|:---:|:---:|:---:|
+| 🎯 **Aprendes sin darte cuenta**<br><sub>Tus respuestas tienen consecuencias reales</sub> | 👾 **Un equipo con vida propia**<br><sub>Se sientan, conversan y corren a la Daily</sub> | 🕹️ **Diez minijuegos**<br><sub>Se desbloquean con cada Sprint</sub> |
+| 📚 **Glosario siempre a mano**<br><sub>42 términos explicados sin tecnicismos</sub> | 🔀 **Cada partida es distinta**<br><sub>Preguntas con varias versiones</sub> | ⚡ **Se juega ya**<br><sub>Navegador, sin cuenta y sin descargas</sub> |
 
-> Se juega **con teclado** y funciona mejor en Chrome, Edge o Firefox, desde una computadora. Una partida completa dura entre 40 y 60 minutos.
+<img src="assets/divider.svg" alt="" width="100%">
 
-## 🔁 Cómo fluye cada Sprint
+## 🗺️ Elige tu nivel
+
+| Nivel | Historia | Lo que aprendes | Se desbloquea en la arcade |
+|:---:|---|---|---|
+| ![S1](https://img.shields.io/badge/SPRINT_1-FFD84A?style=for-the-badge&labelColor=1E1B2E) | **Tu primer día** | Product Backlog, Objetivo del Sprint, Definición de Terminado, Daily | 🟡 Caza-bugs · Ordena el Backlog |
+| ![S2](https://img.shields.io/badge/SPRINT_2-46F0D6?style=for-the-badge&labelColor=1E1B2E) | **Refinar y estimar** | Historias de usuario, criterios de aceptación, Planning Poker | 🟢 Código al vuelo · Planning Poker |
+| ![S3](https://img.shields.io/badge/SPRINT_3-B58CFF?style=for-the-badge&labelColor=1E1B2E) | **Imprevistos** | Impedimentos, conflictos en el equipo, cambios de requisito | 🟣 Pipeline · ¿Impedimento o no? |
+| ![S4](https://img.shields.io/badge/SPRINT_4-FF5FA2?style=for-the-badge&labelColor=1E1B2E) | **Calidad primero** | Deuda técnica, integración, Definición de Terminado | 🔴 Esquiva los errores · Arma la DoD |
+| ![S5](https://img.shields.io/badge/SPRINT_5-F5C542?style=for-the-badge&labelColor=1E1B2E) | **Entrega final** | Priorizar por valor, entrega, retrospectiva final | 🟠 Despliegue final · Retro de post-its |
+
+### 🔁 Cómo fluye cada Sprint
 
 ```mermaid
+%%{init: {'theme':'base','themeVariables':{'primaryColor':'#241d3d','primaryTextColor':'#f1e6d3','primaryBorderColor':'#a78bda','lineColor':'#46f0d6','secondaryColor':'#5b4b8a','tertiaryColor':'#14111f','fontFamily':'monospace'}}}%%
 flowchart LR
-  A[Prólogo con Scrumy] --> B[Sprint Planning]
+  A([▶ Prólogo con Scrumy]) --> B[Sprint Planning]
   B --> C[Daily Scrum]
   C --> D[Trabajo en tu escritorio]
   D --> E[Sprint Review con Nina]
   E --> F[Retrospectiva]
   F -->|siguiente Sprint| B
-  F -->|Sprint 5| G[Final del proyecto]
+  F -->|Sprint 5| G([🏆 Final del proyecto])
 ```
 
-## 🗓️ Los cinco Sprints
+<img src="assets/divider.svg" alt="" width="100%">
 
-| Sprint | Historia | Lo que aprendes | Se desbloquean en la arcade |
-|:---:|---|---|---|
-| **1** | Tu primer día | Product Backlog, Objetivo del Sprint, Definición de Terminado, Daily | Caza-bugs · Ordena el Backlog |
-| **2** | Refinar y estimar | Historias de usuario, criterios de aceptación, Planning Poker | Código al vuelo · Planning Poker |
-| **3** | Imprevistos | Impedimentos, conflictos en el equipo, cambios de requisito | Pipeline · ¿Impedimento o no? |
-| **4** | Calidad primero | Deuda técnica, integración, Definición de Terminado | Esquiva los errores · Arma la DoD |
-| **5** | Entrega final | Priorizar por valor, entrega, retrospectiva final | Despliegue final · Retro de post-its |
+## 👾 Elige a tu compañero
 
-## 👥 El equipo del juego
+| Personaje | Rol Scrum | Frase | Te enseña |
+|:---:|:---:|---|---|
+| 🟧 **Taro** | ![](https://img.shields.io/badge/PASANTE-FFD84A?style=flat-square&labelColor=1E1B2E) | «Primer día… ¿qué puede salir mal?» | Scrum tomando decisiones |
+| 🤖 **Scrumy** | ![](https://img.shields.io/badge/ROBOT_GUÍA-46F0D6?style=flat-square&labelColor=1E1B2E) | «Sigue el marcador lila, Taro.» | Lo que acabas de vivir |
+| 🟪 **Sofía** | ![](https://img.shields.io/badge/PRODUCT_OWNER-FF5FA2?style=flat-square&labelColor=1E1B2E) | «Lo más importante va primero.» | Backlog, prioridades y valor |
+| 🟦 **Mateo** | ![](https://img.shields.io/badge/SCRUM_MASTER-B58CFF?style=flat-square&labelColor=1E1B2E) | «Yo no mando: ayudo al equipo a avanzar.» | Eventos de Scrum y obstáculos |
+| 🟩 **Leo** | ![](https://img.shields.io/badge/DEVELOPER-6CC070?style=flat-square&labelColor=1E1B2E) | «Si no está probado, no está terminado.» | Calidad y Definición de Terminado |
+| 🟨 **Nina** | ![](https://img.shields.io/badge/CLIENTE-F5C542?style=flat-square&labelColor=1E1B2E) | «Quiero ver el producto funcionando.» | Cambios y valor para el cliente |
 
-| Personaje | Rol Scrum | Qué hace |
-|---|---|---|
-| **Taro** | Pasante (tú) | Toma las decisiones |
-| **Scrumy** | Robot guía | Te orienta y explica |
-| **Sofía** | Product Owner | Decide qué se construye y en qué orden |
-| **Mateo** | Scrum Master | Facilita Scrum y quita obstáculos |
-| **Leo** | Developer | Programa, prueba y termina las tareas |
-| **Nina** | Cliente | Pide el producto y opina en la Review |
-| Ana, Dani e Iván | Developers | Se suman en los Sprints siguientes |
+> **Ana, Dani e Iván**, otros tres Developers, se suman al equipo en los Sprints siguientes.
 
-## 🧩 Lo que encuentras en la oficina
+<img src="assets/divider.svg" alt="" width="100%">
 
-- 💬 **Conversaciones ramificadas** con varias versiones de cada pregunta, para que dos partidas nunca sean idénticas.
-- 🕹️ **Diez minijuegos** que se desbloquean con cada Sprint y se pueden rejugar en la arcade.
-- 📚 **Glosario de Scrum** en los libreros: 42 términos explicados con palabras sencillas.
-- 🖥️ **Estación de trabajo** donde eliges cómo trabajar cada tarea y enfrentas imprevistos.
-- 📋 **Tablero del Sprint**, reportes imprimibles y una Retrospectiva al final de cada semana.
-- ⏱️ **Reloj de la jornada** en tiempo real, con avisos de Mateo cada día.
-- 🧑‍🤝‑🧑 **Un equipo con vida propia**: se sientan a teclear, conversan, corren a la Daily y reaccionan a lo que respondes.
+## 🕹️ La arcade de la oficina
+
+| Juego | Se desbloquea | Qué practicas |
+|---|:---:|---|
+| **Caza-bugs** | ![](https://img.shields.io/badge/S1-FFD84A?style=flat-square&labelColor=1E1B2E) | Encontrar errores antes de entregar |
+| **Ordena el Backlog** | ![](https://img.shields.io/badge/S1-FFD84A?style=flat-square&labelColor=1E1B2E) | Ordenar la lista por valor |
+| **Código al vuelo** | ![](https://img.shields.io/badge/S2-46F0D6?style=flat-square&labelColor=1E1B2E) | Comandos de programación |
+| **Planning Poker** | ![](https://img.shields.io/badge/S2-46F0D6?style=flat-square&labelColor=1E1B2E) | Estimar el esfuerzo |
+| **Pipeline** | ![](https://img.shields.io/badge/S3-B58CFF?style=flat-square&labelColor=1E1B2E) | Los pasos de la integración continua |
+| **¿Impedimento o no?** | ![](https://img.shields.io/badge/S3-B58CFF?style=flat-square&labelColor=1E1B2E) | Distinguir bloqueos de avances |
+| **Esquiva los errores** | ![](https://img.shields.io/badge/S4-FF5FA2?style=flat-square&labelColor=1E1B2E) | Integrar sin romper nada |
+| **Arma la DoD** | ![](https://img.shields.io/badge/S4-FF5FA2?style=flat-square&labelColor=1E1B2E) | Cuándo algo está terminado |
+| **Despliegue final** | ![](https://img.shields.io/badge/S5-F5C542?style=flat-square&labelColor=1E1B2E) | Publicar con precisión |
+| **Retro de post-its** | ![](https://img.shields.io/badge/S5-F5C542?style=flat-square&labelColor=1E1B2E) | Clasificar notas de una retrospectiva |
+
+<img src="assets/divider.svg" alt="" width="100%">
 
 ## ⌨️ Controles
 
-| Tecla | Acción |
+| Tecla | Acción | Tecla | Acción |
+|:---:|---|:---:|---|
+| <kbd>W</kbd> <kbd>A</kbd> <kbd>S</kbd> <kbd>D</kbd> | Caminar (o flechas) | <kbd>Tab</kbd> | Tablero del Sprint |
+| <kbd>Shift</kbd> | Correr | <kbd>1</kbd>–<kbd>4</kbd> | Elegir una respuesta |
+| <kbd>E</kbd> | Interactuar o sentarte | <kbd>Espacio</kbd> | Saltar el texto |
+| <kbd>Q</kbd> | Hablar con Scrumy | <kbd>P</kbd> / <kbd>Esc</kbd> | Menú y pausa |
+| <kbd>+</kbd> <kbd>-</kbd> | Volumen | <kbd>M</kbd> | Silenciar |
+
+> 💡 Se juega **con teclado**, desde una computadora, en Chrome, Edge o Firefox. Una partida completa dura entre **40 y 60 minutos**.
+
+<img src="assets/divider.svg" alt="" width="100%">
+
+## 📋 Ficha del juego
+
+| | |
 |---|---|
-| `W` `A` `S` `D` o flechas | Caminar |
-| `Shift` | Correr |
-| `E` | Interactuar o sentarte |
-| `Q` | Hablar con Scrumy |
-| `Tab` | Tablero del Sprint |
-| `1` – `4` | Elegir una respuesta |
-| `Espacio` o clic | Saltar el texto |
-| `P` o `Esc` | Menú y pausa |
-| `+` `-` | Volumen |
-| `M` | Silenciar |
-
-## 🛠️ Tecnología
-
-- **Motor:** Unity 6 (URP 2D)
-- **Lenguaje:** C#
-- **Entrada:** Input System
-- **Interfaz:** TextMeshPro (fuentes VT323 y Press Start 2P)
-- **Arte:** pixel art de 32 píxeles por unidad
-- **Audio:** sonidos y música generados por código
-- **Publicación:** WebGL en GitHub Pages e itch.io
+| ![](https://img.shields.io/badge/GÉNERO-FFD84A?style=flat-square&labelColor=1E1B2E) | Simulación educativa con decisiones |
+| ![](https://img.shields.io/badge/PLATAFORMA-46F0D6?style=flat-square&labelColor=1E1B2E) | Navegador (WebGL) |
+| ![](https://img.shields.io/badge/IDIOMA-FF5FA2?style=flat-square&labelColor=1E1B2E) | Español |
+| ![](https://img.shields.io/badge/ESTILO-B58CFF?style=flat-square&labelColor=1E1B2E) | Pixel art de 32 píxeles por unidad |
+| ![](https://img.shields.io/badge/MOTOR-6CC070?style=flat-square&labelColor=1E1B2E) | Unity 6 (URP 2D), C#, Input System y TextMeshPro |
+| ![](https://img.shields.io/badge/AUDIO-4FA3E0?style=flat-square&labelColor=1E1B2E) | Sonidos y música generados por código |
+| ![](https://img.shields.io/badge/PRECIO-FFD84A?style=flat-square&labelColor=1E1B2E) | **Gratis**, sin cuenta ni anuncios |
 
 ## 📁 Contenido de este repositorio
 
@@ -121,28 +153,33 @@ flowchart LR
 scrumquest-web/
 ├── index.html        Página de presentación
 ├── play/             Versión jugable (compilación WebGL de Unity)
-├── assets/           Portada y capturas
+├── assets/           Portada, banner y capturas
 └── README.md
 ```
 
 > Este repositorio contiene solo la **versión compilada**. El código fuente del proyecto se mantiene en un repositorio aparte.
 
+<img src="assets/divider.svg" alt="" width="100%">
+
 ## 🎓 Créditos
 
-Proyecto universitario desarrollado por:
+| Rol | Nombre |
+|:---:|---|
+| ![](https://img.shields.io/badge/DESARROLLO-46F0D6?style=flat-square&labelColor=1E1B2E) | **Francia Andrea Marin Moron** |
+| ![](https://img.shields.io/badge/DESARROLLO-46F0D6?style=flat-square&labelColor=1E1B2E) | **Hugo Camilo Cussi Suxo** |
+| ![](https://img.shields.io/badge/DESARROLLO-46F0D6?style=flat-square&labelColor=1E1B2E) | **Felipe Uriel Estevez Martinez** |
+| ![](https://img.shields.io/badge/DOCENTE-FF5FA2?style=flat-square&labelColor=1E1B2E) | **Marco Antonio Avendaño Ajata** |
+| ![](https://img.shields.io/badge/UNIVERSIDAD-FFD84A?style=flat-square&labelColor=1E1B2E) | **Universidad Privada del Valle (UNIVALLE)**, La Paz, Bolivia |
 
-- **Francia Andrea Marin Moron**
-- **Hugo Camilo Cussi Suxo**
-- **Felipe Uriel Estevez Martinez**
-
-**Docente:** Marco Antonio Avendaño Ajata
-
-**Universidad:** Universidad Privada del Valle (**UNIVALLE**), La Paz, Bolivia
-
----
+<br>
 
 <div align="center">
 
-Hecho con cariño y mucho café ☕ en La Paz, Bolivia · 2026
+[![JUGAR AHORA](https://img.shields.io/badge/▶_JUGAR_AHORA-FFD84A?style=for-the-badge&labelColor=1E1B2E&color=FFD84A)](https://franciamarin911.github.io/scrumquest-web/)
+[![ITCH.IO](https://img.shields.io/badge/ITCH.IO-FF5FA2?style=for-the-badge&logo=itchdotio&logoColor=white&labelColor=1E1B2E)](https://franciamarin911.itch.io/scrumquest)
+
+**▶ INSERT COIN ◀**
+
+<sub>ScrumQuest · Proyecto universitario · UNIVALLE, La Paz, Bolivia · 2026</sub>
 
 </div>
