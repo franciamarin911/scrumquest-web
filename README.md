@@ -10,21 +10,27 @@
 
 <br>
 
-[![JUGAR AHORA](https://img.shields.io/badge/▶_JUGAR_AHORA-FFD84A?style=for-the-badge&labelColor=1E1B2E&color=FFD84A)](https://franciamarin911.github.io/scrumquest-web/)
+<a href="https://franciamarin911.github.io/scrumquest-web/play/">
+
+![JUGAR AHORA](https://img.shields.io/badge/▶_JUGAR_AHORA-FFD84A?style=for-the-badge&labelColor=1E1B2E&color=FFD84A)
+
+</a>
 [![ITCH.IO](https://img.shields.io/badge/ITCH.IO-FF5FA2?style=for-the-badge&logo=itchdotio&logoColor=white&labelColor=1E1B2E)](https://franciamarin911.itch.io/scrumquest)
 [![REPOSITORIO](https://img.shields.io/badge/GITHUB-46F0D6?style=for-the-badge&logo=github&logoColor=1E1B2E&labelColor=1E1B2E)](https://github.com/franciamarin911/scrumquest-web)
+
+<br>
 
 ![Unity 6](https://img.shields.io/badge/Unity-6-222C37?style=flat-square&logo=unity&logoColor=white)
 ![C#](https://img.shields.io/badge/C%23-9B4F96?style=flat-square&logo=csharp&logoColor=white)
 ![WebGL](https://img.shields.io/badge/WebGL-B58CFF?style=flat-square&logo=webgl&logoColor=1E1B2E)
-![Pixel art](https://img.shields.io/badge/arte-pixel_art-FF5FA2?style=flat-square&labelColor=1E1B2E)
-![Idioma](https://img.shields.io/badge/idioma-español-FFD84A?style=flat-square&labelColor=1E1B2E)
-![Precio](https://img.shields.io/badge/precio-GRATIS-46F0D6?style=flat-square&labelColor=1E1B2E)
+![Pixel art](https://img.shields.io/badge/Arte-Pixel_Art-FF5FA2?style=flat-square&labelColor=1E1B2E)
+![Idioma](https://img.shields.io/badge/Idioma-Español-FFD84A?style=flat-square&labelColor=1E1B2E)
+![Precio](https://img.shields.io/badge/Precio-GRATIS-46F0D6?style=flat-square&labelColor=1E1B2E)
 ![UNIVALLE](https://img.shields.io/badge/UNIVALLE-La_Paz,_Bolivia-5B4B8A?style=flat-square)
 
 <br>
 
-<img src="assets/cover.png" alt="Portada de ScrumQuest: Taro y su equipo en la oficina" width="560">
+<img src="assets/cover.png" alt="Portada de ScrumQuest: Taro y su equipo en la oficina" width="580">
 
 </div>
 
@@ -32,11 +38,11 @@
 
 ## 🎮 ¿De qué trata?
 
-Eres **Taro**, un pasante que llega a un equipo que desarrolla un videojuego llamado **«El Reino de los Secretos»**. Durante **cinco Sprints** trabajas con la Product Owner, el Scrum Master, los Developers y el cliente.
+Eres **Taro**, un pasante que llega a un equipo que desarrolla un videojuego llamado **«El Reino de los Secretos»**. Durante **cinco Sprints** trabajas junto a la Product Owner, el Scrum Master, los Developers y el cliente.
 
-Cada conversación te obliga a decidir. Cada decisión mueve **cuatro medidores**. Y tras cada una, **Scrumy**, el robot guía, te explica por qué funcionó o por qué no.
+Cada conversación te obliga a decidir. Cada decisión mueve **cuatro medidores**. Tras cada elección, **Scrumy**, el robot guía, te explica por qué funcionó o por qué no.
 
-```
+```text
 ╔═══════════════════════════════════════════════════════════════╗
 ║  ★ VALOR  ████████░░     🛡 CALIDAD  ███████░░░                ║
 ║  ♥ ÁNIMO  ██████░░░░     ⏱ TIEMPO   ██████████                ║
@@ -47,10 +53,10 @@ Cada conversación te obliga a decidir. Cada decisión mueve **cuatro medidores*
 
 | Medidor | Qué representa |
 |:---:|---|
-| ![](https://img.shields.io/badge/★_VALOR-F5C542?style=flat-square&labelColor=1E1B2E) | Cuánto aprovecha el cliente lo que se construye |
-| ![](https://img.shields.io/badge/🛡_CALIDAD-4FA3E0?style=flat-square&labelColor=1E1B2E) | Qué tan bien probado y terminado está el producto |
-| ![](https://img.shields.io/badge/♥_ÁNIMO-F29BB8?style=flat-square&labelColor=1E1B2E) | Cómo se siente el equipo |
-| ![](https://img.shields.io/badge/⏱_TIEMPO-6CC070?style=flat-square&labelColor=1E1B2E) | Las horas que quedan en el Sprint |
+| ![Valor](https://img.shields.io/badge/★_VALOR-F5C542?style=flat-square&labelColor=1E1B2E) | Cuánto aprovecha el cliente lo que se construye |
+| ![Calidad](https://img.shields.io/badge/🛡_CALIDAD-4FA3E0?style=flat-square&labelColor=1E1B2E) | Qué tan bien probado y terminado está el producto |
+| ![Ánimo](https://img.shields.io/badge/♥_ÁNIMO-F29BB8?style=flat-square&labelColor=1E1B2E) | Cómo se siente el equipo |
+| ![Tiempo](https://img.shields.io/badge/⏱_TIEMPO-6CC070?style=flat-square&labelColor=1E1B2E) | Las horas que quedan en el Sprint |
 
 <img src="assets/divider.svg" alt="" width="100%">
 
@@ -93,12 +99,12 @@ flowchart LR
 
 | Personaje | Rol Scrum | Frase | Te enseña |
 |:---:|:---:|---|---|
-| 🟧 **Taro** | ![](https://img.shields.io/badge/PASANTE-FFD84A?style=flat-square&labelColor=1E1B2E) | «Primer día… ¿qué puede salir mal?» | Scrum tomando decisiones |
-| 🤖 **Scrumy** | ![](https://img.shields.io/badge/ROBOT_GUÍA-46F0D6?style=flat-square&labelColor=1E1B2E) | «Sigue el marcador lila, Taro.» | Lo que acabas de vivir |
-| 🟪 **Sofía** | ![](https://img.shields.io/badge/PRODUCT_OWNER-FF5FA2?style=flat-square&labelColor=1E1B2E) | «Lo más importante va primero.» | Backlog, prioridades y valor |
-| 🟦 **Mateo** | ![](https://img.shields.io/badge/SCRUM_MASTER-B58CFF?style=flat-square&labelColor=1E1B2E) | «Yo no mando: ayudo al equipo a avanzar.» | Eventos de Scrum y obstáculos |
-| 🟩 **Leo** | ![](https://img.shields.io/badge/DEVELOPER-6CC070?style=flat-square&labelColor=1E1B2E) | «Si no está probado, no está terminado.» | Calidad y Definición de Terminado |
-| 🟨 **Nina** | ![](https://img.shields.io/badge/CLIENTE-F5C542?style=flat-square&labelColor=1E1B2E) | «Quiero ver el producto funcionando.» | Cambios y valor para el cliente |
+| 🟧 **Taro** | ![Pasante](https://img.shields.io/badge/PASANTE-FFD84A?style=flat-square&labelColor=1E1B2E) | «Primer día… ¿qué puede salir mal?» | Scrum tomando decisiones |
+| 🤖 **Scrumy** | ![Robot Guía](https://img.shields.io/badge/ROBOT_GUÍA-46F0D6?style=flat-square&labelColor=1E1B2E) | «Sigue el marcador lila, Taro.» | Lo que acabas de vivir |
+| 🟪 **Sofía** | ![Product Owner](https://img.shields.io/badge/PRODUCT_OWNER-FF5FA2?style=flat-square&labelColor=1E1B2E) | «Lo más importante va primero.» | Backlog, prioridades y valor |
+| 🟦 **Mateo** | ![Scrum Master](https://img.shields.io/badge/SCRUM_MASTER-B58CFF?style=flat-square&labelColor=1E1B2E) | «Yo no mando: ayudo al equipo a avanzar.» | Eventos de Scrum y obstáculos |
+| 🟩 **Leo** | ![Developer](https://img.shields.io/badge/DEVELOPER-6CC070?style=flat-square&labelColor=1E1B2E) | «Si no está probado, no está terminado.» | Calidad y Definición de Terminado |
+| 🟨 **Nina** | ![Cliente](https://img.shields.io/badge/CLIENTE-F5C542?style=flat-square&labelColor=1E1B2E) | «Quiero ver el producto funcionando.» | Cambios y valor para el cliente |
 
 > **Ana, Dani e Iván**, otros tres Developers, se suman al equipo en los Sprints siguientes.
 
@@ -108,16 +114,16 @@ flowchart LR
 
 | Juego | Se desbloquea | Qué practicas |
 |---|:---:|---|
-| **Caza-bugs** | ![](https://img.shields.io/badge/S1-FFD84A?style=flat-square&labelColor=1E1B2E) | Encontrar errores antes de entregar |
-| **Ordena el Backlog** | ![](https://img.shields.io/badge/S1-FFD84A?style=flat-square&labelColor=1E1B2E) | Ordenar la lista por valor |
-| **Código al vuelo** | ![](https://img.shields.io/badge/S2-46F0D6?style=flat-square&labelColor=1E1B2E) | Comandos de programación |
-| **Planning Poker** | ![](https://img.shields.io/badge/S2-46F0D6?style=flat-square&labelColor=1E1B2E) | Estimar el esfuerzo |
-| **Pipeline** | ![](https://img.shields.io/badge/S3-B58CFF?style=flat-square&labelColor=1E1B2E) | Los pasos de la integración continua |
-| **¿Impedimento o no?** | ![](https://img.shields.io/badge/S3-B58CFF?style=flat-square&labelColor=1E1B2E) | Distinguir bloqueos de avances |
-| **Esquiva los errores** | ![](https://img.shields.io/badge/S4-FF5FA2?style=flat-square&labelColor=1E1B2E) | Integrar sin romper nada |
-| **Arma la DoD** | ![](https://img.shields.io/badge/S4-FF5FA2?style=flat-square&labelColor=1E1B2E) | Cuándo algo está terminado |
-| **Despliegue final** | ![](https://img.shields.io/badge/S5-F5C542?style=flat-square&labelColor=1E1B2E) | Publicar con precisión |
-| **Retro de post-its** | ![](https://img.shields.io/badge/S5-F5C542?style=flat-square&labelColor=1E1B2E) | Clasificar notas de una retrospectiva |
+| **Caza-bugs** | ![S1](https://img.shields.io/badge/S1-FFD84A?style=flat-square&labelColor=1E1B2E) | Encontrar errores antes de entregar |
+| **Ordena el Backlog** | ![S1](https://img.shields.io/badge/S1-FFD84A?style=flat-square&labelColor=1E1B2E) | Ordenar la lista por valor |
+| **Código al vuelo** | ![S2](https://img.shields.io/badge/S2-46F0D6?style=flat-square&labelColor=1E1B2E) | Comandos de programación |
+| **Planning Poker** | ![S2](https://img.shields.io/badge/S2-46F0D6?style=flat-square&labelColor=1E1B2E) | Estimar el esfuerzo |
+| **Pipeline** | ![S3](https://img.shields.io/badge/S3-B58CFF?style=flat-square&labelColor=1E1B2E) | Los pasos de la integración continua |
+| **¿Impedimento o no?** | ![S3](https://img.shields.io/badge/S3-B58CFF?style=flat-square&labelColor=1E1B2E) | Distinguir bloqueos de avances |
+| **Esquiva los errores** | ![S4](https://img.shields.io/badge/S4-FF5FA2?style=flat-square&labelColor=1E1B2E) | Integrar sin romper nada |
+| **Arma la DoD** | ![S4](https://img.shields.io/badge/S4-FF5FA2?style=flat-square&labelColor=1E1B2E) | Cuándo algo está terminado |
+| **Despliegue final** | ![S5](https://img.shields.io/badge/S5-F5C542?style=flat-square&labelColor=1E1B2E) | Publicar con precisión |
+| **Retro de post-its** | ![S5](https://img.shields.io/badge/S5-F5C542?style=flat-square&labelColor=1E1B2E) | Clasificar notas de una retrospectiva |
 
 <img src="assets/divider.svg" alt="" width="100%">
 
@@ -137,24 +143,24 @@ flowchart LR
 
 ## 📋 Ficha del juego
 
-| | |
+| Aspecto | Detalle |
 |---|---|
-| ![](https://img.shields.io/badge/GÉNERO-FFD84A?style=flat-square&labelColor=1E1B2E) | Simulación educativa con decisiones |
-| ![](https://img.shields.io/badge/PLATAFORMA-46F0D6?style=flat-square&labelColor=1E1B2E) | Navegador (WebGL) |
-| ![](https://img.shields.io/badge/IDIOMA-FF5FA2?style=flat-square&labelColor=1E1B2E) | Español |
-| ![](https://img.shields.io/badge/ESTILO-B58CFF?style=flat-square&labelColor=1E1B2E) | Pixel art de 32 píxeles por unidad |
-| ![](https://img.shields.io/badge/MOTOR-6CC070?style=flat-square&labelColor=1E1B2E) | Unity 6 (URP 2D), C#, Input System y TextMeshPro |
-| ![](https://img.shields.io/badge/AUDIO-4FA3E0?style=flat-square&labelColor=1E1B2E) | Sonidos y música generados por código |
-| ![](https://img.shields.io/badge/PRECIO-FFD84A?style=flat-square&labelColor=1E1B2E) | **Gratis**, sin cuenta ni anuncios |
+| ![Género](https://img.shields.io/badge/GÉNERO-FFD84A?style=flat-square&labelColor=1E1B2E) | Simulación educativa con decisiones |
+| ![Plataforma](https://img.shields.io/badge/PLATAFORMA-46F0D6?style=flat-square&labelColor=1E1B2E) | Navegador (WebGL) |
+| ![Idioma](https://img.shields.io/badge/IDIOMA-FF5FA2?style=flat-square&labelColor=1E1B2E) | Español |
+| ![Estilo](https://img.shields.io/badge/ESTILO-B58CFF?style=flat-square&labelColor=1E1B2E) | Pixel art de 32 píxeles por unidad |
+| ![Motor](https://img.shields.io/badge/MOTOR-6CC070?style=flat-square&labelColor=1E1B2E) | Unity 6 (URP 2D), C#, Input System y TextMeshPro |
+| ![Audio](https://img.shields.io/badge/AUDIO-4FA3E0?style=flat-square&labelColor=1E1B2E) | Sonidos y música generados por código |
+| ![Precio](https://img.shields.io/badge/PRECIO-FFD84A?style=flat-square&labelColor=1E1B2E) | **Gratis**, sin cuenta ni anuncios |
 
 ## 📁 Contenido de este repositorio
 
-```
+```text
 scrumquest-web/
 ├── index.html        Página de presentación
 ├── play/             Versión jugable (compilación WebGL de Unity)
 ├── assets/           Portada, banner y capturas
-└── README.md
+└── README.md         Documentación del proyecto
 ```
 
 > Este repositorio contiene solo la **versión compilada**. El código fuente del proyecto se mantiene en un repositorio aparte.
@@ -165,18 +171,25 @@ scrumquest-web/
 
 | Rol | Nombre |
 |:---:|---|
-| ![](https://img.shields.io/badge/DESARROLLO-46F0D6?style=flat-square&labelColor=1E1B2E) | **Francia Andrea Marin Moron** |
-| ![](https://img.shields.io/badge/DESARROLLO-46F0D6?style=flat-square&labelColor=1E1B2E) | **Hugo Camilo Cussi Suxo** |
-| ![](https://img.shields.io/badge/DESARROLLO-46F0D6?style=flat-square&labelColor=1E1B2E) | **Felipe Uriel Estevez Martinez** |
-| ![](https://img.shields.io/badge/DOCENTE-FF5FA2?style=flat-square&labelColor=1E1B2E) | **Marco Antonio Avendaño Ajata** |
-| ![](https://img.shields.io/badge/UNIVERSIDAD-FFD84A?style=flat-square&labelColor=1E1B2E) | **Universidad Privada del Valle (UNIVALLE)**, La Paz, Bolivia |
+| ![Desarrollo](https://img.shields.io/badge/DESARROLLO-46F0D6?style=flat-square&labelColor=1E1B2E) | **Francia Andrea Marin Moron** |
+| ![Desarrollo](https://img.shields.io/badge/DESARROLLO-46F0D6?style=flat-square&labelColor=1E1B2E) | **Hugo Camilo Cussi Suxo** |
+| ![Desarrollo](https://img.shields.io/badge/DESARROLLO-46F0D6?style=flat-square&labelColor=1E1B2E) | **Felipe Uriel Estevez Martinez** |
+| ![Docente](https://img.shields.io/badge/DOCENTE-FF5FA2?style=flat-square&labelColor=1E1B2E) | **Marco Antonio Avendaño Ajata** |
+| ![Universidad](https://img.shields.io/badge/UNIVERSIDAD-FFD84A?style=flat-square&labelColor=1E1B2E) | **Universidad Privada del Valle (UNIVALLE)**, La Paz, Bolivia |
 
 <br>
 
 <div align="center">
 
-[![JUGAR AHORA](https://img.shields.io/badge/▶_JUGAR_AHORA-FFD84A?style=for-the-badge&labelColor=1E1B2E&color=FFD84A)](https://franciamarin911.github.io/scrumquest-web/)
+<a href="https://franciamarin911.github.io/scrumquest-web/play/">
+
+![JUGAR AHORA](https://img.shields.io/badge/▶_JUGAR_AHORA-FFD84A?style=for-the-badge&labelColor=1E1B2E&color=FFD84A)
+
+</a>
+
 [![ITCH.IO](https://img.shields.io/badge/ITCH.IO-FF5FA2?style=for-the-badge&logo=itchdotio&logoColor=white&labelColor=1E1B2E)](https://franciamarin911.itch.io/scrumquest)
+
+<br>
 
 **▶ INSERT COIN ◀**
 
