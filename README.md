@@ -39,12 +39,8 @@ Eres **Taro**, un pasante que llega a un equipo que desarrolla un videojuego lla
 Cada conversación te obliga a decidir. Cada decisión mueve **cuatro medidores**. Tras cada elección, **Scrumy**, el robot guía, te explica por qué funcionó o por qué no.
 
 ```text
-╔═══════════════════════════════════════════════════════════════╗
-║  ★ VALOR  ████████░░     🛡 CALIDAD  ███████░░░                ║
-║  ♥ ÁNIMO  ██████░░░░     ⏱ TIEMPO   ██████████                ║
-║                                                               ║
-║  SPRINT 1 · LUN 9:00 · 40 H LIBRES           ▶ PRESS START    ║
-╚═══════════════════════════════════════════════════════════════╝
+<img width="1600" height="414" alt="image" src="https://github.com/user-attachments/assets/d7efea9e-4285-4c62-b154-642620df6f5c" />
+
 ```
 
 | Medidor | Qué representa |
