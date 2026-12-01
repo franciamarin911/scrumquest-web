@@ -38,10 +38,7 @@ Eres **Taro**, un pasante que llega a un equipo que desarrolla un videojuego lla
 
 Cada conversación te obliga a decidir. Cada decisión mueve **cuatro medidores**. Tras cada elección, **Scrumy**, el robot guía, te explica por qué funcionó o por qué no.
 
-```text
-<img width="1600" height="414" alt="image" src="https://github.com/user-attachments/assets/d7efea9e-4285-4c62-b154-642620df6f5c" />
-
-```
+<img src="assets/medidores.svg" alt="Medidores de ScrumQuest: Valor, Calidad, Ánimo y Tiempo" width="100%">
 
 | Medidor | Qué representa |
 |:---:|---|
