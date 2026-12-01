@@ -10,11 +10,7 @@
 
 <br>
 
-<a href="https://franciamarin911.github.io/scrumquest-web/play/">
-
-![JUGAR AHORA](https://img.shields.io/badge/▶_JUGAR_AHORA-FFD84A?style=for-the-badge&labelColor=1E1B2E&color=FFD84A)
-
-</a>
+[![JUGAR AHORA](https://img.shields.io/badge/▶_JUGAR_AHORA-FFD84A?style=for-the-badge&labelColor=1E1B2E&color=FFD84A)](https://franciamarin911.github.io/scrumquest-web/play/)
 [![ITCH.IO](https://img.shields.io/badge/ITCH.IO-FF5FA2?style=for-the-badge&logo=itchdotio&logoColor=white&labelColor=1E1B2E)](https://franciamarin911.itch.io/scrumquest)
 [![REPOSITORIO](https://img.shields.io/badge/GITHUB-46F0D6?style=for-the-badge&logo=github&logoColor=1E1B2E&labelColor=1E1B2E)](https://github.com/franciamarin911/scrumquest-web)
 
@@ -153,6 +149,8 @@ flowchart LR
 | ![Audio](https://img.shields.io/badge/AUDIO-4FA3E0?style=flat-square&labelColor=1E1B2E) | Sonidos y música generados por código |
 | ![Precio](https://img.shields.io/badge/PRECIO-FFD84A?style=flat-square&labelColor=1E1B2E) | **Gratis**, sin cuenta ni anuncios |
 
+<img src="assets/divider.svg" alt="" width="100%">
+
 ## 📁 Contenido de este repositorio
 
 ```text
@@ -181,12 +179,7 @@ scrumquest-web/
 
 <div align="center">
 
-<a href="https://franciamarin911.github.io/scrumquest-web/play/">
-
-![JUGAR AHORA](https://img.shields.io/badge/▶_JUGAR_AHORA-FFD84A?style=for-the-badge&labelColor=1E1B2E&color=FFD84A)
-
-</a>
-
+[![JUGAR AHORA](https://img.shields.io/badge/▶_JUGAR_AHORA-FFD84A?style=for-the-badge&labelColor=1E1B2E&color=FFD84A)](https://franciamarin911.github.io/scrumquest-web/play/)
 [![ITCH.IO](https://img.shields.io/badge/ITCH.IO-FF5FA2?style=for-the-badge&logo=itchdotio&logoColor=white&labelColor=1E1B2E)](https://franciamarin911.itch.io/scrumquest)
 
 <br>
