@@ -724,9 +724,7 @@
   launch.addEventListener("click", load);
   $("coin").addEventListener("click", load);
 
-  fullscreenButton.addEventListener("click", async () => {
-    load();
-
+  fullscreenButton.addEventListener("click", () => {
     const requestFullscreen =
       screen.requestFullscreen ||
       screen.webkitRequestFullscreen;
@@ -737,16 +735,30 @@
     }
 
     try {
+      // Primero activar pantalla completa desde el clic del usuario.
       const result = requestFullscreen.call(screen);
 
+      // Después cargar Unity, evitando interrumpir la solicitud.
+      const startGame = () => {
+        if (!frame.getAttribute("src")) {
+          load();
+        } else {
+          frame.focus();
+        }
+
+        syncGameFullscreen();
+      };
+
       if (result && typeof result.then === "function") {
-        await result;
+        result.then(startGame).catch(error => {
+          console.error("No se pudo activar pantalla completa:", error);
+        });
+      } else {
+        startGame();
       }
 
-      syncGameFullscreen();
-
     } catch (error) {
-      console.error("No se pudo activar la pantalla completa:", error);
+      console.error("No se pudo activar pantalla completa:", error);
     }
   });
 
