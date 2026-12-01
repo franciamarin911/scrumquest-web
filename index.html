@@ -131,10 +131,61 @@
     font: 400 .62rem/1.5 var(--px); color: var(--ink2); background: radial-gradient(circle, #ffe36b, #f5b82e); clip-path: polygon(50% 0, 61% 12%, 77% 6%, 80% 22%, 96% 25%, 90% 40%, 100% 52%, 88% 62%, 92% 78%, 76% 80%, 70% 96%, 56% 88%, 44% 100%, 36% 86%, 20% 92%, 20% 76%, 4% 70%, 12% 56%, 0 44%, 14% 34%, 8% 18%, 26% 20%, 34% 4%); animation: bob 2.4s ease-in-out infinite; }
   @keyframes bob { 50% { transform: rotate(9deg) scale(1.06); } }
 
+  /* ===== Cinta de texto ===== */
   .ticker { overflow: hidden; border-block: 2px solid var(--violet); background: rgba(30,27,46,.85); padding: .4rem 0; }
   .track { display: flex; width: max-content; animation: scroll 38s linear infinite; font: 400 1.5rem var(--hud); color: var(--n-gold); white-space: nowrap; }
   .track span { padding: 0 1.4rem; } .track span:nth-child(3n+2) { color: var(--n-teal); } .track span:nth-child(3n) { color: var(--n-pink); }
   @keyframes scroll { to { transform: translateX(-50%); } }
+
+  /* ===== Carrusel de capturas ===== */
+  .shots-section { padding: clamp(1.6rem, 3vw, 2.4rem) clamp(1rem, 3vw, 2rem) 1rem; max-width: 1320px; margin: 0 auto; }
+  .shots-bar { display: flex; align-items: center; justify-content: space-between; gap: 1rem; margin-bottom: .9rem; }
+  .shots-label { font: 400 1.4rem var(--hud); letter-spacing: 1px; }
+  .shots-count { font: 400 .7rem var(--px); color: var(--n-gold); background: rgba(30,27,46,.9); border: 1px solid var(--violet); border-radius: 4px; padding: .35rem .65rem; }
+  .carousel { position: relative; display: grid; grid-template-columns: auto 1fr auto; align-items: center; gap: .8rem; }
+  .car-viewport {
+    overflow: hidden; padding: .9rem 0; border-radius: 8px;
+    -webkit-mask-image: linear-gradient(90deg, transparent 0%, #000 6%, #000 94%, transparent 100%);
+    mask-image: linear-gradient(90deg, transparent 0%, #000 6%, #000 94%, transparent 100%);
+  }
+  .car-track {
+    display: flex; align-items: center; gap: 1.2rem; will-change: transform;
+    transition: transform .55s cubic-bezier(.22, .8, .28, 1);
+  }
+  .car-slide {
+    margin: 0; flex: 0 0 56%; aspect-ratio: 16/9; padding: 8px; position: relative; cursor: pointer;
+    opacity: .48; transform: scale(.9);
+    transition: transform .45s cubic-bezier(.22, .8, .28, 1), opacity .45s ease, border-color .3s ease, box-shadow .3s ease;
+  }
+  .car-slide:hover { opacity: .82; }
+  .car-slide.active {
+    opacity: 1; transform: scale(1); border-color: var(--n-teal);
+    box-shadow: 0 0 0 2px var(--ink2), 0 0 28px rgba(70,240,214,.45), 0 0 54px rgba(181,140,255,.28);
+  }
+  .car-slide img { width: 100%; height: 100%; object-fit: cover; image-rendering: pixelated; border-radius: 3px; display: block; }
+  .car-cap {
+    position: absolute; left: 16px; bottom: 16px; font: 400 .62rem var(--px);
+    background: rgba(20,17,31,.88); color: var(--n-gold); border: 1px solid var(--n-gold);
+    padding: .35rem .6rem; border-radius: 3px; opacity: 0; transform: translateY(6px);
+    transition: opacity .35s ease, transform .35s ease;
+  }
+  .car-slide.active .car-cap { opacity: 1; transform: translateY(0); }
+  .car-btn {
+    width: 46px; height: 46px; display: grid; place-items: center; cursor: pointer;
+    font: 400 .85rem var(--px); color: var(--n-gold); background: rgba(36,29,61,.92);
+    border: 2px solid var(--lilac); border-radius: 6px;
+    box-shadow: 0 0 14px rgba(181,140,255,.28); transition: transform .12s, border-color .15s, box-shadow .15s;
+  }
+  .car-btn:hover { border-color: var(--n-teal); color: var(--n-teal); transform: scale(1.06); box-shadow: 0 0 20px rgba(70,240,214,.45); }
+  .car-dots { display: flex; justify-content: center; flex-wrap: wrap; gap: .5rem; margin-top: .5rem; }
+  .car-dots button {
+    width: 12px; height: 12px; padding: 0; border-radius: 3px; cursor: pointer;
+    border: 1px solid var(--lilac); background: rgba(36,29,61,.85);
+    transition: width .25s ease, background .25s ease, border-color .25s ease, box-shadow .25s ease;
+  }
+  .car-dots button[aria-selected="true"] {
+    width: 30px; background: var(--n-gold); border-color: var(--n-gold); box-shadow: 0 0 12px rgba(255,216,74,.7);
+  }
 
   /* ===== Que obtienes ===== */
   .feats { display: grid; grid-template-columns: repeat(3, 1fr); gap: 1.2rem; }
@@ -144,14 +195,29 @@
   .feat p { color: var(--muted); font-size: 1.02rem; }
   .feat:nth-child(3n+1) h3 { color: #ffe27a; } .feat:nth-child(3n+2) h3 { color: #9ff7ea; } .feat:nth-child(3n) h3 { color: #ffb0d1; }
 
-  /* ===== Niveles ===== */
-  .levels { display: grid; grid-template-columns: 1fr 1.25fr; gap: 1.4rem; align-items: start; }
-  .lvl-list { display: grid; gap: .7rem; }
-  .lvl { text-align: left; display: grid; grid-template-columns: auto 1fr; gap: 1rem; align-items: center; padding: .9rem 1.1rem; cursor: pointer; color: var(--cream);
-    background: rgba(36,29,61,.8); border: 2px solid var(--violet); border-radius: 6px; font: inherit; transition: all .15s; }
-  .lvl:hover { border-color: var(--n-teal); } .lvl[aria-selected="true"] { border-color: var(--n-gold); box-shadow: 0 0 22px rgba(255,216,74,.35); background: rgba(70,52,120,.9); }
-  .lvl b { font: 400 .75rem var(--px); color: var(--n-gold); } .lvl span { font: 400 1.35rem var(--hud); }
-  .lvl-view { padding: 1.3rem; display: grid; gap: 1rem; position: sticky; top: 96px; }
+  /* ===== Niveles (alineados verticalmente sin espacio vacio) ===== */
+  .levels { display: grid; grid-template-columns: 1fr 1.32fr; gap: 1.4rem; align-items: stretch; }
+  .lvl-list { display: grid; grid-template-rows: repeat(5, 1fr); gap: .8rem; height: 100%; }
+  .lvl {
+    position: relative; overflow: hidden; text-align: left;
+    display: grid; grid-template-columns: auto 1fr; gap: .25rem 1.05rem;
+    align-content: center; align-items: center; padding: 1rem 1.25rem; cursor: pointer;
+    color: var(--cream); background: rgba(36,29,61,.82); border: 2px solid var(--violet);
+    border-radius: 6px; font: inherit; transition: all .15s;
+  }
+  .lvl::before { content: ""; position: absolute; left: 0; top: 0; bottom: 0; width: 4px; background: transparent; transition: background .15s; }
+  .lvl:hover { border-color: var(--n-teal); transform: translateX(4px); }
+  .lvl:hover::before { background: var(--n-teal); }
+  .lvl[aria-selected="true"] {
+    border-color: var(--n-gold); box-shadow: 0 0 22px rgba(255,216,74,.35);
+    background: linear-gradient(125deg, rgba(84,60,145,.92), rgba(45,34,82,.92));
+  }
+  .lvl[aria-selected="true"]::before { background: var(--n-gold); box-shadow: 0 0 12px var(--n-gold); }
+  .lvl b { font: 400 .8rem var(--px); color: var(--n-gold); grid-row: span 2; }
+  .lvl span { font: 400 1.45rem/1.15 var(--hud); color: var(--cream); }
+  .lvl small { font: 400 1.1rem/1.2 var(--hud); color: var(--muted); }
+  .lvl[aria-selected="true"] small { color: #b7fff4; }
+  .lvl-view { padding: 1.3rem; display: grid; gap: 1rem; height: 100%; align-content: space-between; }
   .lvl-screen { aspect-ratio: 16/9; border-radius: 4px; position: relative; overflow: hidden; border: 2px solid var(--n-teal);
     background: linear-gradient(135deg, #3a2f66, #1e1b2e); box-shadow: 0 0 20px rgba(70,240,214,.3); }
   .lvl-screen img { position: relative; z-index: 1; width: 100%; height: 100%; object-fit: cover; image-rendering: pixelated; }
@@ -161,11 +227,6 @@
   .thumbs button { padding: 0; width: 120px; aspect-ratio: 16/9; border: 2px solid var(--violet); border-radius: 4px; overflow: hidden; cursor: pointer; background: #0d0a18; }
   .thumbs button[aria-pressed="true"] { border-color: var(--n-gold); box-shadow: 0 0 14px rgba(255,216,74,.5); }
   .thumbs img { width: 100%; height: 100%; object-fit: cover; image-rendering: pixelated; display: block; }
-  .shots { overflow: hidden; padding: 1.1rem 0; }
-  .shots-track { display: flex; gap: 1rem; width: max-content; animation: scroll 70s linear infinite; }
-  .shots-track:hover { animation-play-state: paused; }
-  .shots figure { margin: 0; flex: none; width: 320px; aspect-ratio: 16/9; padding: 6px; }
-  .shots img { width: 100%; height: 100%; object-fit: cover; image-rendering: pixelated; border-radius: 3px; display: block; }
   .chips { display: flex; flex-wrap: wrap; gap: .45rem; margin: 0; padding: 0; list-style: none; }
   .chips li { font: 400 1.2rem var(--hud); padding: 0 .65rem; border-radius: 3px; border: 1px solid var(--lilac); background: rgba(167,139,218,.18); }
   .chips.games li { border-color: var(--n-teal); background: rgba(70,240,214,.14); color: #b7fff4; }
@@ -199,27 +260,13 @@
 
   .screen:fullscreen,
   .screen:-webkit-full-screen {
-    position: fixed;
-    inset: 0;
-    width: 100vw;
-    height: 100vh;
-    max-width: none;
-    aspect-ratio: auto;
-    border-radius: 0;
-    overflow: hidden;
-    background: #000;
-    z-index: 9999;
+    position: fixed; inset: 0; width: 100vw; height: 100vh; max-width: none;
+    aspect-ratio: auto; border-radius: 0; overflow: hidden; background: #000; z-index: 9999;
   }
-
   .screen:fullscreen iframe,
   .screen:-webkit-full-screen iframe {
-    position: absolute;
-    inset: 0;
-    width: 100%;
-    height: 100%;
-    max-width: none;
-    transform: none !important;
-    border: 0;
+    position: absolute; inset: 0; width: 100%; height: 100%; max-width: none;
+    transform: none !important; border: 0;
   }
 
   .launch { position: absolute; inset: 0; border: 0; cursor: pointer; color: var(--cream); display: grid; place-items: center; font: inherit;
@@ -256,11 +303,22 @@
 
   @media (max-width: 980px) {
     .hero, .levels, .cast, .sheet, .credits { grid-template-columns: 1fr; } .hero { min-height: auto; }
-    .feats { grid-template-columns: 1fr 1fr; } .lvl-view { position: static; } .top nav { display: none; } .sticker { right: 6px; }
+    .lvl-list { grid-template-rows: auto; height: auto; }
+    .lvl-view { height: auto; }
+    .feats { grid-template-columns: 1fr 1fr; } .top nav { display: none; } .sticker { right: 6px; }
+    .car-slide { flex: 0 0 76%; }
   }
-  @media (max-width: 600px) { .feats { grid-template-columns: 1fr; } .stats .score-l { display: none; } .meters { grid-template-columns: 1fr; } .spec div { grid-template-columns: 1fr; gap: 0; } }
+  @media (max-width: 600px) {
+    .feats { grid-template-columns: 1fr; } .stats .score-l { display: none; }
+    .meters { grid-template-columns: 1fr; } .spec div { grid-template-columns: 1fr; gap: 0; }
+    .car-slide { flex: 0 0 92%; } .car-btn { width: 38px; height: 38px; font-size: .7rem; }
+    .car-viewport { -webkit-mask-image: none; mask-image: none; }
+  }
   @media (prefers-reduced-motion: reduce) {
-    html { scroll-behavior: auto; } * { animation: none !important; transition: none !important; } .track, .shots-track { transform: none; flex-wrap: wrap; width: auto; }
+    html { scroll-behavior: auto; }
+    .floor i, .crt, .blink, .btn.play, .glitch::before, .glitch::after, .sticker, .marquee, .track { animation: none !important; }
+    .track { transform: none; width: 100%; justify-content: center; flex-wrap: nowrap; overflow: hidden; }
+    .track .dup { display: none; }
   }
 </style>
 </head>
@@ -306,7 +364,22 @@
   </section>
 
   <div class="ticker" aria-hidden="true"><div class="track" id="track"></div></div>
-  <div class="shots" id="shots" aria-label="Capturas del juego" hidden><div class="shots-track" id="shotsTrack"></div></div>
+
+  <!-- ======== Carrusel de capturas ======== -->
+  <section class="shots-section" id="shots" aria-label="Capturas del juego" hidden>
+    <div class="shots-bar">
+      <span class="shots-label teal">★ VISTAZO AL JUEGO</span>
+      <span class="shots-count" id="shotsCount">01 / 01</span>
+    </div>
+    <div class="carousel" id="carousel">
+      <button class="car-btn" id="carPrev" type="button" aria-label="Captura anterior">◀</button>
+      <div class="car-viewport" id="carViewport">
+        <div class="car-track" id="shotsTrack"></div>
+      </div>
+      <button class="car-btn" id="carNext" type="button" aria-label="Siguiente captura">▶</button>
+    </div>
+    <div class="car-dots" id="carDots" role="tablist" aria-label="Seleccionar captura"></div>
+  </section>
 
   <!-- ======== Que obtienes ======== -->
   <section id="obtienes">
@@ -468,7 +541,9 @@
 
   // ---- Cinta de texto ----
   const ITEMS = ["★ 5 SPRINTS", "★ 10 MINIJUEGOS", "★ 42 TÉRMINOS EN EL GLOSARIO", "★ 100% EN ESPAÑOL", "★ SIN INSTALAR NADA", "★ GRATIS", "★ PIXEL ART", "★ UN EQUIPO CON VIDA PROPIA"];
-  $("track").innerHTML = [...ITEMS, ...ITEMS].map(s => "<span>" + s + "</span>").join("");
+  $("track").innerHTML =
+    ITEMS.map(s => "<span>" + s + "</span>").join("") +
+    ITEMS.map(s => '<span class="dup">' + s + "</span>").join("");
 
   // ---- Puntos y barra al hacer scroll ----
   function onScroll() {
@@ -506,7 +581,7 @@
   LV.forEach((l, i) => {
     const b = document.createElement("button");
     b.className = "lvl"; b.type = "button"; b.setAttribute("role", "tab");
-    b.innerHTML = "<b>S" + (i + 1) + "</b><span>" + l.t + "</span>";
+    b.innerHTML = "<b>S" + (i + 1) + "</b><span>" + l.t + "</span><small>🕹️ " + l.g.join(" · ") + "</small>";
     b.addEventListener("click", () => { pick(i); beep(660 + i * 90, .09); });
     list.appendChild(b);
   });
@@ -541,16 +616,89 @@
   }
   pick(0);
 
-  // ---- Tira de capturas bajo la portada (solo con las imagenes que existan) ----
+  // ---- Carrusel interactivo de capturas ----
   const SH = [];
-  for (let n = 1; n <= 5; n++) ["a", "b"].forEach(k => SH.push("assets/sprints/sprint" + n + "-" + k + ".png"));
-  Promise.all(SH.map(s => new Promise(r => { const im = new Image(); im.onload = () => r(s); im.onerror = () => r(null); im.src = s; })))
-    .then(ok => {
-      const g = ok.filter(Boolean); if (!g.length) return;
-      let half = []; while (half.length < 6) half = half.concat(g);
-      $("shotsTrack").innerHTML = half.concat(half).map(s => '<figure class="hudbox"><img src="' + s + '" alt="Captura de ScrumQuest" loading="lazy"></figure>').join("");
-      $("shots").hidden = false;
+  for (let n = 1; n <= 5; n++) {
+    ["a", "b"].forEach((k, idx) => SH.push({
+      src: "assets/sprints/sprint" + n + "-" + k + ".png",
+      label: "SPRINT " + n + " · " + LV[n - 1].t.toUpperCase() + (idx === 1 ? " (MINIJUEGO)" : "")
+    }));
+  }
+
+  Promise.all(SH.map(item => new Promise(res => {
+    const im = new Image();
+    im.onload = () => res(item);
+    im.onerror = () => res(null);
+    im.src = item.src;
+  }))).then(ok => {
+    const validas = ok.filter(Boolean);
+    if (!validas.length) return;
+
+    const seccion = $("shots"), pista = $("shotsTrack"), visor = $("carViewport"), puntos = $("carDots"), contador = $("shotsCount");
+    let indice = 0, temporizador = null, inicioX = 0;
+
+    pista.innerHTML = "";
+    puntos.innerHTML = "";
+
+    validas.forEach((item, i) => {
+      const fig = document.createElement("figure");
+      fig.className = "hudbox car-slide";
+      fig.innerHTML = '<img src="' + item.src + '" alt="Captura de ScrumQuest: ' + item.label + '" loading="lazy"><figcaption class="car-cap">' + item.label + "</figcaption>";
+      fig.addEventListener("click", () => { irA(i); beep(620, .05); reiniciarAuto(); });
+      pista.appendChild(fig);
+
+      const dot = document.createElement("button");
+      dot.type = "button";
+      dot.setAttribute("role", "tab");
+      dot.setAttribute("aria-label", "Ver captura " + (i + 1));
+      dot.addEventListener("click", () => { irA(i); beep(660, .05); reiniciarAuto(); });
+      puntos.appendChild(dot);
     });
+
+    const slides = [...pista.children];
+    const dots = [...puntos.children];
+
+    function irA(nuevo) {
+      indice = (nuevo + validas.length) % validas.length;
+      slides.forEach((s, k) => s.classList.toggle("active", k === indice));
+      dots.forEach((d, k) => d.setAttribute("aria-selected", k === indice));
+      contador.textContent = String(indice + 1).padStart(2, "0") + " / " + String(validas.length).padStart(2, "0");
+
+      const activa = slides[indice];
+      const desplazamiento = activa.offsetLeft - (visor.clientWidth - activa.offsetWidth) / 2;
+      pista.style.transform = "translateX(" + (-desplazamiento) + "px)";
+    }
+
+    function iniciarAuto() {
+      detenerAuto();
+      temporizador = setInterval(() => irA(indice + 1), 3800);
+    }
+    function detenerAuto() {
+      if (temporizador) { clearInterval(temporizador); temporizador = null; }
+    }
+    function reiniciarAuto() { detenerAuto(); iniciarAuto(); }
+
+    $("carPrev").addEventListener("click", () => { irA(indice - 1); beep(540, .06); reiniciarAuto(); });
+    $("carNext").addEventListener("click", () => { irA(indice + 1); beep(740, .06); reiniciarAuto(); });
+
+    // Pausa al pasar el mouse o enfocar controles
+    seccion.addEventListener("mouseenter", detenerAuto);
+    seccion.addEventListener("mouseleave", iniciarAuto);
+    seccion.addEventListener("focusin", detenerAuto);
+    seccion.addEventListener("focusout", iniciarAuto);
+
+    // Deslizamiento tactil en pantallas moviles
+    visor.addEventListener("touchstart", e => { inicioX = e.touches[0].clientX; detenerAuto(); }, { passive: true });
+    visor.addEventListener("touchend", e => {
+      const diff = e.changedTouches[0].clientX - inicioX;
+      if (Math.abs(diff) > 40) irA(indice + (diff < 0 ? 1 : -1));
+      iniciarAuto();
+    }, { passive: true });
+
+    addEventListener("resize", () => irA(indice));
+    seccion.hidden = false;
+    requestAnimationFrame(() => { irA(0); iniciarAuto(); });
+  });
 
   // ---- Personajes en pixel art (se dibujan en un canvas de 12 x 12) ----
   const BASE = ["...KKKKKK...", "..KHHHHHHK..", ".KHHhhHHHHK.", ".KHSSSSSSHK.", ".KSSSSSSSSK.", ".KSEESSEESK.", ".KSEESSEESK.", ".KSSSMMSSSK.", "..KSSSSSSK..", "..KKCCCCKK..", ".KCCCCCCCCK.", ".KCCCccCCCK."];
@@ -569,7 +717,6 @@
     { n: "Iván", r: "Developer", q: "Una tarea bien terminada vale más que tres a medias.", l: "Definición de Terminado y calidad en cada entrega.", map: mk({}), p: { H: "#d9822b", h: "#ffb25a", C: "#8e5bd0" } }
   ];
   const FILES = ["Taro", "Scrumy", "Sofia", "Mateo", "Leo", "Nina", "Ana", "Dani", "Ivan"];
-  // Usa assets/personajes/<Nombre>.png; si no existe, dibuja el personaje en pixeles
   function portrait(i, img, cv) {
     const f = FILES[i], tries = ["assets/personajes/" + f + ".png", "assets/personajes/" + f.toLowerCase() + ".png"];
     let k = 0;
@@ -626,98 +773,61 @@
 
   function syncGameFullscreen() {
     const fullscreen = isScreenFullscreen();
-
     fit();
-
     try {
       const doc = frame.contentDocument;
       if (!doc || !doc.documentElement || !doc.head) return;
 
       let style = doc.getElementById("scrumquest-host-fullscreen-style");
-
       if (!style) {
         style = doc.createElement("style");
         style.id = "scrumquest-host-fullscreen-style";
-
         style.textContent = `
           html.sq-host-fullscreen,
           html.sq-host-fullscreen body {
-            width: 100% !important;
-            height: 100% !important;
-            min-width: 0 !important;
-            min-height: 0 !important;
-            margin: 0 !important;
-            padding: 0 !important;
-            overflow: hidden !important;
-            background: #000 !important;
+            width: 100% !important; height: 100% !important;
+            min-width: 0 !important; min-height: 0 !important;
+            margin: 0 !important; padding: 0 !important;
+            overflow: hidden !important; background: #000 !important;
           }
-
           html.sq-host-fullscreen #unity-container,
           html.sq-host-fullscreen #unity-container.unity-desktop,
           html.sq-host-fullscreen #unity-container.unity-mobile {
-            position: fixed !important;
-            inset: 0 !important;
-            width: 100vw !important;
-            height: 100vh !important;
-            max-width: none !important;
-            max-height: none !important;
-            margin: 0 !important;
-            padding: 0 !important;
-            transform: none !important;
-            display: block !important;
-            background: #000 !important;
+            position: fixed !important; inset: 0 !important;
+            width: 100vw !important; height: 100vh !important;
+            max-width: none !important; max-height: none !important;
+            margin: 0 !important; padding: 0 !important;
+            transform: none !important; display: block !important; background: #000 !important;
           }
-
           html.sq-host-fullscreen #unity-canvas {
-            position: absolute !important;
-            left: 0 !important;
-            top: 0 !important;
-            width: 100vw !important;
-            height: 100vh !important;
-            max-width: none !important;
-            max-height: none !important;
-            margin: 0 !important;
-            display: block !important;
-            background: #000 !important;
+            position: absolute !important; left: 0 !important; top: 0 !important;
+            width: 100vw !important; height: 100vh !important;
+            max-width: none !important; max-height: none !important;
+            margin: 0 !important; display: block !important; background: #000 !important;
           }
-
-          html.sq-host-fullscreen #unity-footer {
-            display: none !important;
-          }
-
-          html.sq-host-fullscreen #unity-warning {
-            z-index: 100 !important;
-          }
-
+          html.sq-host-fullscreen #unity-footer { display: none !important; }
+          html.sq-host-fullscreen #unity-warning { z-index: 100 !important; }
           html.sq-host-fullscreen::-webkit-scrollbar,
-          html.sq-host-fullscreen body::-webkit-scrollbar {
-            display: none !important;
-          }
+          html.sq-host-fullscreen body::-webkit-scrollbar { display: none !important; }
         `;
-
         doc.head.appendChild(style);
       }
-
       doc.documentElement.classList.toggle("sq-host-fullscreen", fullscreen);
-
     } catch (error) {
       console.error("No se pudo adaptar el reproductor de Unity:", error);
     }
   }
 
   frame.addEventListener("load", syncGameFullscreen);
-
   document.addEventListener("fullscreenchange", syncGameFullscreen);
   document.addEventListener("webkitfullscreenchange", syncGameFullscreen);
 
   function load() {
     if (frame.getAttribute("src")) return;
-
     coin();
     frame.src = GAME_URL;
     launch.hidden = true;
     $("coin").hidden = true;
-
     setTimeout(() => frame.focus(), 300);
   }
 
@@ -725,38 +835,23 @@
   $("coin").addEventListener("click", load);
 
   fullscreenButton.addEventListener("click", () => {
-    const requestFullscreen =
-      screen.requestFullscreen ||
-      screen.webkitRequestFullscreen;
-
+    const requestFullscreen = screen.requestFullscreen || screen.webkitRequestFullscreen;
     if (!requestFullscreen) {
       console.error("El navegador no admite pantalla completa.");
       return;
     }
-
     try {
-      // Primero activar pantalla completa desde el clic del usuario.
       const result = requestFullscreen.call(screen);
-
-      // Después cargar Unity, evitando interrumpir la solicitud.
       const startGame = () => {
-        if (!frame.getAttribute("src")) {
-          load();
-        } else {
-          frame.focus();
-        }
-
+        if (!frame.getAttribute("src")) load();
+        else frame.focus();
         syncGameFullscreen();
       };
-
       if (result && typeof result.then === "function") {
-        result.then(startGame).catch(error => {
-          console.error("No se pudo activar pantalla completa:", error);
-        });
+        result.then(startGame).catch(error => console.error("No se pudo activar pantalla completa:", error));
       } else {
         startGame();
       }
-
     } catch (error) {
       console.error("No se pudo activar pantalla completa:", error);
     }
