@@ -1,0 +1,148 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 820 212" width="820" height="212" role="img" aria-label="Medidores de ScrumQuest: Valor 80%, Calidad 70%, Ánimo 60%, Tiempo 100%">
+  <defs>
+    <linearGradient id="bgGrad" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#2b214d" />
+      <stop offset="55%" stop-color="#1a152e" />
+      <stop offset="100%" stop-color="#14111f" />
+    </linearGradient>
+
+    <linearGradient id="borderGrad" x1="0%" y1="0%" x2="100%" y2="0%">
+      <stop offset="0%" stop-color="#ff5fa2" />
+      <stop offset="35%" stop-color="#b58cff" />
+      <stop offset="70%" stop-color="#46f0d6" />
+      <stop offset="100%" stop-color="#ffd84a" />
+    </linearGradient>
+
+    <pattern id="scanlines" width="4" height="4" patternUnits="userSpaceOnUse">
+      <rect width="4" height="1" fill="#000000" fill-opacity="0.22" />
+    </pattern>
+
+    <filter id="glowGold" x="-20%" y="-20%" width="140%" height="140%">
+      <feGaussianBlur stdDeviation="2.5" result="b" />
+      <feMerge><feMergeNode in="b" /><feMergeNode in="SourceGraphic" /></feMerge>
+    </filter>
+    <filter id="glowBlue" x="-20%" y="-20%" width="140%" height="140%">
+      <feGaussianBlur stdDeviation="2.5" result="b" />
+      <feMerge><feMergeNode in="b" /><feMergeNode in="SourceGraphic" /></feMerge>
+    </filter>
+    <filter id="glowPink" x="-20%" y="-20%" width="140%" height="140%">
+      <feGaussianBlur stdDeviation="2.5" result="b" />
+      <feMerge><feMergeNode in="b" /><feMergeNode in="SourceGraphic" /></feMerge>
+    </filter>
+    <filter id="glowGreen" x="-20%" y="-20%" width="140%" height="140%">
+      <feGaussianBlur stdDeviation="2.5" result="b" />
+      <feMerge><feMergeNode in="b" /><feMergeNode in="SourceGraphic" /></feMerge>
+    </filter>
+    <filter id="glowTeal" x="-20%" y="-20%" width="140%" height="140%">
+      <feGaussianBlur stdDeviation="2.2" result="b" />
+      <feMerge><feMergeNode in="b" /><feMergeNode in="SourceGraphic" /></feMerge>
+    </filter>
+
+    <style>
+      .blink { animation: sqBlink 1.3s steps(1, end) infinite; }
+      @keyframes sqBlink {
+        0%, 60% { opacity: 1; }
+        61%, 100% { opacity: 0.25; }
+      }
+    </style>
+  </defs>
+
+  
+  <rect x="4" y="4" width="812" height="204" rx="10" fill="url(#bgGrad)" stroke="url(#borderGrad)" stroke-width="2.5" />
+  <rect x="11" y="11" width="798" height="190" rx="6" fill="none" stroke="#5b4b8a" stroke-width="1" stroke-opacity="0.7" />
+
+  
+  <path d="M18 28 L18 18 L28 18" fill="none" stroke="#ff5fa2" stroke-width="2" />
+  <path d="M792 18 L802 18 L802 28" fill="none" stroke="#ffd84a" stroke-width="2" />
+  <path d="M18 184 L18 194 L28 194" fill="none" stroke="#46f0d6" stroke-width="2" />
+  <path d="M792 194 L802 194 L802 184" fill="none" stroke="#b58cff" stroke-width="2" />
+
+  
+  <g id="medidor-valor">
+    <polygon points="44,46 47,52 54,53 49,57 50,64 44,60 38,64 39,57 34,53 41,52" fill="#ffd84a" filter="url(#glowGold)" />
+    <text x="64" y="61" font-family="Consolas, &#39;Courier New&#39;, monospace" font-size="14" font-weight="bold" letter-spacing="1.2" fill="#ffe27a">VALOR</text>
+    <rect x="144" y="44" width="204" height="24" rx="3" fill="#0d0a18" stroke="#5b4b8a" stroke-width="1.5" />
+    <rect x="148" y="48" width="16" height="16" rx="1.5" fill="#f5c542" filter="url(#glowGold)" />
+    <rect x="168" y="48" width="16" height="16" rx="1.5" fill="#f5c542" filter="url(#glowGold)" />
+    <rect x="188" y="48" width="16" height="16" rx="1.5" fill="#f5c542" filter="url(#glowGold)" />
+    <rect x="208" y="48" width="16" height="16" rx="1.5" fill="#f5c542" filter="url(#glowGold)" />
+    <rect x="228" y="48" width="16" height="16" rx="1.5" fill="#f5c542" filter="url(#glowGold)" />
+    <rect x="248" y="48" width="16" height="16" rx="1.5" fill="#f5c542" filter="url(#glowGold)" />
+    <rect x="268" y="48" width="16" height="16" rx="1.5" fill="#f5c542" filter="url(#glowGold)" />
+    <rect x="288" y="48" width="16" height="16" rx="1.5" fill="#f5c542" filter="url(#glowGold)" />
+    <rect x="308" y="48" width="16" height="16" rx="1.5" fill="#241d3d" fill-opacity="0.7" />
+    <rect x="328" y="48" width="16" height="16" rx="1.5" fill="#241d3d" fill-opacity="0.7" />
+    <text x="358" y="61" font-family="Consolas, &#39;Courier New&#39;, monospace" font-size="14" font-weight="bold" fill="#f1e6d3">80%</text>
+  </g>
+
+  
+  <g id="medidor-calidad">
+    <path d="M418,46 L432,46 L432,56 C432,61 425,65 425,65 C425,65 418,61 418,56 Z" fill="#4fa3e0" filter="url(#glowBlue)" />
+    <path d="M422,54 L424.5,57 L429,51.5" fill="none" stroke="#14111f" stroke-width="2" stroke-linecap="square" />
+    <text x="444" y="61" font-family="Consolas, &#39;Courier New&#39;, monospace" font-size="14" font-weight="bold" letter-spacing="1.2" fill="#9bd4ff">CALIDAD</text>
+    <rect x="526" y="44" width="204" height="24" rx="3" fill="#0d0a18" stroke="#5b4b8a" stroke-width="1.5" />
+    <rect x="530" y="48" width="16" height="16" rx="1.5" fill="#4fa3e0" filter="url(#glowBlue)" />
+    <rect x="550" y="48" width="16" height="16" rx="1.5" fill="#4fa3e0" filter="url(#glowBlue)" />
+    <rect x="570" y="48" width="16" height="16" rx="1.5" fill="#4fa3e0" filter="url(#glowBlue)" />
+    <rect x="590" y="48" width="16" height="16" rx="1.5" fill="#4fa3e0" filter="url(#glowBlue)" />
+    <rect x="610" y="48" width="16" height="16" rx="1.5" fill="#4fa3e0" filter="url(#glowBlue)" />
+    <rect x="630" y="48" width="16" height="16" rx="1.5" fill="#4fa3e0" filter="url(#glowBlue)" />
+    <rect x="650" y="48" width="16" height="16" rx="1.5" fill="#4fa3e0" filter="url(#glowBlue)" />
+    <rect x="670" y="48" width="16" height="16" rx="1.5" fill="#241d3d" fill-opacity="0.7" />
+    <rect x="690" y="48" width="16" height="16" rx="1.5" fill="#241d3d" fill-opacity="0.7" />
+    <rect x="710" y="48" width="16" height="16" rx="1.5" fill="#241d3d" fill-opacity="0.7" />
+    <text x="740" y="61" font-family="Consolas, &#39;Courier New&#39;, monospace" font-size="14" font-weight="bold" fill="#f1e6d3">70%</text>
+  </g>
+
+  
+  <g id="medidor-animo">
+    <path d="M44,117 L36,109 C34,106.5 34.5,102.5 38,101.5 C40.5,100.8 42.8,102.2 44,104.2 C45.2,102.2 47.5,100.8 50,101.5 C53.5,102.5 54,106.5 52,109 Z" fill="#ff5fa2" filter="url(#glowPink)" />
+    <text x="64" y="115" font-family="Consolas, &#39;Courier New&#39;, monospace" font-size="14" font-weight="bold" letter-spacing="1.2" fill="#ffb0d1">ÁNIMO</text>
+    <rect x="144" y="98" width="204" height="24" rx="3" fill="#0d0a18" stroke="#5b4b8a" stroke-width="1.5" />
+    <rect x="148" y="102" width="16" height="16" rx="1.5" fill="#f29bb8" filter="url(#glowPink)" />
+    <rect x="168" y="102" width="16" height="16" rx="1.5" fill="#f29bb8" filter="url(#glowPink)" />
+    <rect x="188" y="102" width="16" height="16" rx="1.5" fill="#f29bb8" filter="url(#glowPink)" />
+    <rect x="208" y="102" width="16" height="16" rx="1.5" fill="#f29bb8" filter="url(#glowPink)" />
+    <rect x="228" y="102" width="16" height="16" rx="1.5" fill="#f29bb8" filter="url(#glowPink)" />
+    <rect x="248" y="102" width="16" height="16" rx="1.5" fill="#f29bb8" filter="url(#glowPink)" />
+    <rect x="268" y="102" width="16" height="16" rx="1.5" fill="#241d3d" fill-opacity="0.7" />
+    <rect x="288" y="102" width="16" height="16" rx="1.5" fill="#241d3d" fill-opacity="0.7" />
+    <rect x="308" y="102" width="16" height="16" rx="1.5" fill="#241d3d" fill-opacity="0.7" />
+    <rect x="328" y="102" width="16" height="16" rx="1.5" fill="#241d3d" fill-opacity="0.7" />
+    <text x="358" y="115" font-family="Consolas, &#39;Courier New&#39;, monospace" font-size="14" font-weight="bold" fill="#f1e6d3">60%</text>
+  </g>
+
+  
+  <g id="medidor-tiempo">
+    <circle cx="425" cy="110" r="8.5" fill="none" stroke="#6cc070" stroke-width="2.2" filter="url(#glowGreen)" />
+    <line x1="425" y1="110" x2="425" y2="105" stroke="#6cc070" stroke-width="2" stroke-linecap="square" />
+    <line x1="425" y1="110" x2="429.5" y2="112" stroke="#6cc070" stroke-width="2" stroke-linecap="square" />
+    <rect x="422" y="99" width="6" height="2" fill="#6cc070" />
+    <text x="444" y="115" font-family="Consolas, &#39;Courier New&#39;, monospace" font-size="14" font-weight="bold" letter-spacing="1.2" fill="#a8edb0">TIEMPO</text>
+    <rect x="526" y="98" width="204" height="24" rx="3" fill="#0d0a18" stroke="#5b4b8a" stroke-width="1.5" />
+    <rect x="530" y="102" width="16" height="16" rx="1.5" fill="#6cc070" filter="url(#glowGreen)" />
+    <rect x="550" y="102" width="16" height="16" rx="1.5" fill="#6cc070" filter="url(#glowGreen)" />
+    <rect x="570" y="102" width="16" height="16" rx="1.5" fill="#6cc070" filter="url(#glowGreen)" />
+    <rect x="590" y="102" width="16" height="16" rx="1.5" fill="#6cc070" filter="url(#glowGreen)" />
+    <rect x="610" y="102" width="16" height="16" rx="1.5" fill="#6cc070" filter="url(#glowGreen)" />
+    <rect x="630" y="102" width="16" height="16" rx="1.5" fill="#6cc070" filter="url(#glowGreen)" />
+    <rect x="650" y="102" width="16" height="16" rx="1.5" fill="#6cc070" filter="url(#glowGreen)" />
+    <rect x="670" y="102" width="16" height="16" rx="1.5" fill="#6cc070" filter="url(#glowGreen)" />
+    <rect x="690" y="102" width="16" height="16" rx="1.5" fill="#6cc070" filter="url(#glowGreen)" />
+    <rect x="710" y="102" width="16" height="16" rx="1.5" fill="#6cc070" filter="url(#glowGreen)" />
+    <text x="740" y="115" font-family="Consolas, &#39;Courier New&#39;, monospace" font-size="14" font-weight="bold" fill="#f1e6d3">100%</text>
+  </g>
+
+  
+  <line x1="34" y1="148" x2="786" y2="148" stroke="#5b4b8a" stroke-width="1.5" stroke-dasharray="6 4" />
+  <rect x="34" y="160" width="10" height="10" rx="2" fill="#46f0d6" filter="url(#glowTeal)" />
+  <text x="54" y="170" font-family="Consolas, &#39;Courier New&#39;, monospace" font-size="13" font-weight="bold" letter-spacing="1.2" fill="#c4b9d8">SPRINT 1  ·  LUN 9:00  ·  40 H LIBRES</text>
+
+  <g class="blink">
+    <polygon points="632,160 642,165.5 632,171" fill="#ffd84a" filter="url(#glowGold)" />
+    <text x="650" y="170" font-family="Consolas, &#39;Courier New&#39;, monospace" font-size="13" font-weight="bold" letter-spacing="1.2" fill="#ffe27a" filter="url(#glowGold)">PRESS START</text>
+  </g>
+
+  
+  <rect x="5" y="5" width="810" height="202" rx="9" fill="url(#scanlines)" pointer-events="none" />
+</svg>
